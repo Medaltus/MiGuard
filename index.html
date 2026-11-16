@@ -4961,7 +4961,7 @@ async function initSns() {
       const prevAdOrderRowsForPeriod = (prevAgg && cfg.prevYear)
         ? _amzAdOrderRows.filter(r => parseInt(r.year, 10) === cfg.prevYear && parseInt(r.month, 10) === cfg.prevMonth)
         : [];
-      buildTopProductsTable(_amzSyncRows, cfg.year, cfg.month, adOrderRowsForPeriod, cfg.prevYear, cfg.prevMonth, prevAdOrderRowsForPeriod, currReturns.byAsin, prevReturns.byAsin);
+      buildTopProductsTable(_amzSyncRows, cfg.year, cfg.month, adOrderRowsForPeriod, cfg.prevYear, cfg.prevMonth, prevAdOrderRowsForPeriod, currReturns.byAsin, prevReturns.byAsin, adUnitsKpi, (prevAgg && cfg.prevYear) ? prevAdUnitsKpi : null);
     }
   }
 
@@ -5073,7 +5073,7 @@ async function initSns() {
   const PRODUCT_NAMES_SHEET_ID = window.SHEET_CFG.SHEET_MASTER_SKU_LIST?.fileId || '';
   const PRODUCT_NAMES_GID = window.SHEET_CFG.SHEET_MASTER_SKU_LIST?.gid || '';
 
-  async function buildTopProductsTable(allRows, targetYear, targetMonth, adOrderRows = [], prevYear = null, prevMonth = null, prevAdOrderRows = [], returnsByAsin = {}, returnsByAsinPrev = {}) {
+  async function buildTopProductsTable(allRows, targetYear, targetMonth, adOrderRows = [], prevYear = null, prevMonth = null, prevAdOrderRows = [], returnsByAsin = {}, returnsByAsinPrev = {}, allTypeAdUnits = null, prevAllTypeAdUnits = null) {
     const prefix = `${targetYear}-${String(targetMonth).padStart(2,'0')}`;
 
     // Filter to last full month (same rules as KPIs)
@@ -5167,6 +5167,23 @@ async function initSns() {
       if (asin) asinAdUnitsMap[asin] = (asinAdUnitsMap[asin] || 0) + (parseInt(r.ad_units, 10) || 0);
     });
 
+    // Single-product catalog — added 2026-11-16 per Jaclyn. The Ad Orders
+    // cache is per-ASIN but Sponsored Products only; Sponsored Brands and
+    // Sponsored Display units only exist as an account total (Advertising
+    // cache, the Units (Ads) KPI's source). When exactly one ASIN sold this
+    // month (and no other ASIN sold last month), every ad unit can only
+    // belong to that ASIN, so its Units (Ads) uses the all-ad-type total —
+    // matching the KPI above. With 2+ ASINs it falls back to SP-only per
+    // ASIN, since SB/SD can't be split by product.
+    const soldAsins = Object.keys(asinUnits).filter(a => asinUnits[a] > 0);
+    const prevSoldAsins = Object.keys(asinUnitsPrev).filter(a => asinUnitsPrev[a] > 0);
+    const singleAsin = soldAsins.length === 1 && prevSoldAsins.every(a => a === soldAsins[0]) ? soldAsins[0] : null;
+    const usedAllTypes = !!(singleAsin && allTypeAdUnits != null);
+    if (usedAllTypes) {
+      asinAdUnitsMap[singleAsin] = allTypeAdUnits;
+      if (prevAllTypeAdUnits != null) prevAsinAdUnitsMap[singleAsin] = prevAllTypeAdUnits;
+    }
+
     // Fetch product name lookup sheet.
     // Tab gid=164358627: col A = ASIN, col B = SKU (base, no -SF), col C = Product Name.
     // asinNameMap: ASIN → product name (col A = ASIN, col C = name)
@@ -5224,7 +5241,7 @@ async function initSns() {
     // Update source label
     const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const srcEl = document.getElementById('amazon-products-source');
-    if (srcEl) srcEl.textContent = `Google Sheets cache · MiGuard · ${monthNames[targetMonth - 1]} ${targetYear}`;
+    if (srcEl) srcEl.textContent = `Google Sheets cache · MiGuard · ${monthNames[targetMonth - 1]} ${targetYear}${usedAllTypes ? ' · Ads = SP + SB + SD' : ''}`;
   }
 
   // ══════════════════════════════════════════════════════════════════════════════
@@ -7012,7 +7029,7 @@ async function initSns() {
 
       renderKPIs(curr, prev, prevYoy, adUnitsKpi, prevAdUnitsKpi);
       setSourceLabel(year, month);
-      buildTopProductsTable(allRows, year, month, adOrderRows, prevYear, prevMonth, prevAdOrderRows, currReturns.byAsin, prevReturns.byAsin);
+      buildTopProductsTable(allRows, year, month, adOrderRows, prevYear, prevMonth, prevAdOrderRows, currReturns.byAsin, prevReturns.byAsin, adUnitsKpi, prevAdUnitsKpi);
 
       // Revenue chart — fetches from the separate revenue history sheet
       buildRevenueChart(year).catch(e => console.warn('[AmazonChart] Revenue chart failed:', e.message));
@@ -7132,7 +7149,7 @@ async function initSns() {
   const PRODUCT_NAMES_SHEET_ID = window.SHEET_CFG.SHEET_MASTER_SKU_LIST?.fileId || '';
   const PRODUCT_NAMES_GID = window.SHEET_CFG.SHEET_MASTER_SKU_LIST?.gid || '';
 
-  async function buildTopProductsTable(allRows, targetYear, targetMonth, adOrderRows = [], prevYear = null, prevMonth = null, prevAdOrderRows = [], returnsByAsin = {}, returnsByAsinPrev = {}) {
+  async function buildTopProductsTable(allRows, targetYear, targetMonth, adOrderRows = [], prevYear = null, prevMonth = null, prevAdOrderRows = [], returnsByAsin = {}, returnsByAsinPrev = {}, allTypeAdUnits = null, prevAllTypeAdUnits = null) {
     const prefix = `${targetYear}-${String(targetMonth).padStart(2,'0')}`;
 
     // Filter to last full month (same rules as KPIs)
@@ -7223,6 +7240,23 @@ async function initSns() {
       if (asin) asinAdUnitsMap[asin] = (asinAdUnitsMap[asin] || 0) + (parseInt(r.ad_units, 10) || 0);
     });
 
+    // Single-product catalog — added 2026-11-16 per Jaclyn. The Ad Orders
+    // cache is per-ASIN but Sponsored Products only; Sponsored Brands and
+    // Sponsored Display units only exist as an account total (Advertising
+    // cache, the Units (Ads) KPI's source). When exactly one ASIN sold this
+    // month (and no other ASIN sold last month), every ad unit can only
+    // belong to that ASIN, so its Units (Ads) uses the all-ad-type total —
+    // matching the KPI above. With 2+ ASINs it falls back to SP-only per
+    // ASIN, since SB/SD can't be split by product.
+    const soldAsins = Object.keys(asinUnits).filter(a => asinUnits[a] > 0);
+    const prevSoldAsins = Object.keys(asinUnitsPrev).filter(a => asinUnitsPrev[a] > 0);
+    const singleAsin = soldAsins.length === 1 && prevSoldAsins.every(a => a === soldAsins[0]) ? soldAsins[0] : null;
+    const usedAllTypes = !!(singleAsin && allTypeAdUnits != null);
+    if (usedAllTypes) {
+      asinAdUnitsMap[singleAsin] = allTypeAdUnits;
+      if (prevAllTypeAdUnits != null) prevAsinAdUnitsMap[singleAsin] = prevAllTypeAdUnits;
+    }
+
     // Fetch product name lookup sheet.
     // Tab gid=164358627: col A = ASIN, col B = SKU (base, no -SF), col C = Product Name.
     // asinNameMap: ASIN → product name (col A = ASIN, col C = name)
@@ -7280,7 +7314,7 @@ async function initSns() {
     // Update source label
     const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const srcEl = document.getElementById('x-amazon-products-source');
-    if (srcEl) srcEl.textContent = `Google Sheets cache · MiGuard · ${monthNames[targetMonth - 1]} ${targetYear}`;
+    if (srcEl) srcEl.textContent = `Google Sheets cache · MiGuard · ${monthNames[targetMonth - 1]} ${targetYear}${usedAllTypes ? ' · Ads = SP + SB + SD' : ''}`;
   }
 
 
