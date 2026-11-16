@@ -20988,7 +20988,10 @@ async function loadAuditResultsFromSheet() {
         '</div>'
       : '';
     const chartHtml = hasKpis
-      ? '<div class="pdfx-card" style="margin-top:14px;"><div class="pdfx-card-title">Top Sellers — Units Sold</div>' + pdfxChartBlock('_' + prefix + 'TopSellersChart') + '</div>'
+      // Year key (e.g. 2025 vs 2026) — added 2026-11-16 per Jaclyn. Reuses the
+      // legend the live page already rendered (#pd-legend / #bss-legend /
+      // #pbdd-legend / #bfcm-legend), same as the Sales pages' charts do.
+      ? '<div class="pdfx-card" style="margin-top:14px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;"><div class="pdfx-card-title" style="margin-bottom:0;">Top Sellers — Units Sold</div><div class="pd-legend">' + pdfxLegendHtml(prefix + '-legend') + '</div></div>' + pdfxChartBlock('_' + prefix + 'TopSellersChart') + '</div>'
       : '';
 
     return '' +
