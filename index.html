@@ -10797,6 +10797,71 @@ async function initSnsExternal() {
 
 })();
 
+// ═══════════════════════════════════════════════════════════════════
+// Events tab — per-brand row resolution (2026-12-01 per Jaclyn)
+// Master SKU workbook, "Events" tab (gid 347530381):
+//   Event Name, start_date, end_date, Brands
+// Brands blank  = row applies to every brand.
+// Brands filled = comma-separated display names; the row applies only to
+//   those brands and, for them, REPLACES the blank row for the same event
+//   in the same year (e.g. BFCM 2026: Nov 25–30 for everyone, Nov 19–30
+//   for "dearcloud, skinside SEOUL, PB & Jay").
+// Every reader of the Events tab on this dashboard goes through these
+// helpers, so two rows for one event in one year can never be treated as
+// "this year" and "last year".
+//   1. Group an event's rows by year of start_date.
+//   2. Per year: rows whose Brands lists THIS dashboard's brand win;
+//      otherwise the blank-Brands row(s) (several → earliest start, latest
+//      end); rows that only list other brands are ignored.
+//   3. This year = pick for the latest year; last year = pick for the
+//      year immediately before it (null if there's no row for that year).
+// Brand match is loose: lowercase, strip everything but letters/digits, so
+// "PB & Jay" = "pbj"/"PB&Jay", "skinside SEOUL" = "skinside-seoul".
+// ═══════════════════════════════════════════════════════════════════
+window.evBrandKey = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+// This dashboard's brand — BOTH the id (const BRAND = 'miguard') and the
+// display name ("MiGuard"), because the loose match doesn't always join
+// them (e.g. "PB & Jay" → "pbjay", which is not the id "pbj").
+window.EVENTS_BRAND_KEYS = ['miguard', 'MiGuard'].map(window.evBrandKey);
+window.evField = function (row, ...names) {
+  const k = Object.keys(row || {}).find(h => names.includes(h.trim().toLowerCase()));
+  return k ? String(row[k] == null ? '' : row[k]).trim() : '';
+};
+window.evRowBrands = function (row) {
+  return window.evField(row, 'brands', 'brand').split(',').map(window.evBrandKey).filter(Boolean);
+};
+window.evRowAppliesHere = function (row) {
+  const b = window.evRowBrands(row);
+  return b.length === 0 || b.some(k => window.EVENTS_BRAND_KEYS.includes(k));
+};
+// rows: Events-tab rows for ONE event (any key casing). normDate: optional
+// string → 'YYYY-MM-DD'. Returns one row per year, oldest first; each is a
+// copy of the chosen row with start_date/end_date set and _year added.
+window.eventYearPicks = function (rows, normDate) {
+  const nd = normDate || (v => v);
+  const startOf = r => nd(window.evField(r, 'start_date', 'start date')) || '';
+  const endOf = r => nd(window.evField(r, 'end_date', 'end date')) || '';
+  const byYear = {};
+  (rows || []).forEach(r => { const st = startOf(r); if (st) (byYear[st.slice(0, 4)] = byYear[st.slice(0, 4)] || []).push(r); });
+  const out = [];
+  Object.keys(byYear).sort().forEach(y => {
+    const yr = byYear[y];
+    const mine = yr.filter(r => window.evRowBrands(r).some(k => window.EVENTS_BRAND_KEYS.includes(k)));
+    const pool = mine.length ? mine : yr.filter(r => window.evRowBrands(r).length === 0);
+    if (!pool.length) return; // this year only has rows for other brands
+    const starts = pool.map(startOf).filter(Boolean).sort();
+    const ends = pool.map(endOf).filter(Boolean).sort();
+    out.push(Object.assign({}, pool[0], { start_date: starts[0], end_date: ends.length ? ends[ends.length - 1] : starts[0], _year: y }));
+  });
+  return out;
+};
+window.eventCurrentPrevious = function (rows, normDate) {
+  const picks = window.eventYearPicks(rows, normDate);
+  const current = picks[picks.length - 1] || null;
+  const previous = current ? (picks.find(p => Number(p._year) === Number(current._year) - 1) || null) : null;
+  return { current, previous };
+};
+
 // ── Shared: editable report-content blocks backed by SHEET_REPORT_INSIGHTS ──
 // Per Jaclyn 2026-07-18: no staging/live workflow on individual blocks —
 // just Edit → type content → Save, which writes straight to the sheet as
@@ -10891,8 +10956,9 @@ async function initSnsExternal() {
       const csv = await fetch(`https://docs.google.com/spreadsheets/d/${EVENTS_SHEET_ID}/export?format=csv&gid=${EVENTS_GID}&_cb=${Date.now()}`).then(r => r.ok ? r.text() : '').catch(() => '');
       if (!isCsv(csv)) return null;
       const rows = parseCsv(csv).filter(r => (r['Event Name'] || '').trim() === eventName);
-      rows.sort((a,b) => (b.start_date || '').localeCompare(a.start_date || ''));
-      return rows[0] ? rows[0].start_date.slice(0,4) : null;
+      // Per-brand, per-year pick (2026-12-01) — see eventCurrentPrevious().
+      const { current } = window.eventCurrentPrevious(rows);
+      return current ? current._year : null;
     } catch (e) { console.warn('[InsightBlock] getLatestEventYear failed:', e.message); return null; }
   }
 
@@ -11143,8 +11209,9 @@ async function initSnsExternal() {
     const csv = await fetch(sheetCsvUrl(EVENTS_SHEET_ID, EVENTS_GID)).then(r => r.ok ? r.text() : '').catch(() => '');
     if (!isCsv(csv)) return { current: null, previous: null };
     const rows = parseCsv(csv).filter(r => (r['Event Name'] || '').trim() === 'Prime Day');
-    rows.sort((a,b) => (b.start_date || '').localeCompare(a.start_date || ''));
-    return { current: rows[0] || null, previous: rows[1] || null };
+    // Per-brand, per-year pick (2026-12-01) — this year vs the year before,
+    // never two rows from the same year. See eventCurrentPrevious().
+    return window.eventCurrentPrevious(rows);
   }
 
   // Total Units sums unit_count across all rows unconditionally — cancelled
@@ -11599,8 +11666,9 @@ async function initSnsExternal() {
     if (!isCsv(csv)) return { current: null, previous: null };
     const target = normEventName(eventName);
     const rows = parseCsv(csv).filter(r => normEventName(r['Event Name']) === target);
-    rows.sort((a,b) => (b.start_date || '').localeCompare(a.start_date || ''));
-    return { current: rows[0] || null, previous: rows[1] || null };
+    // Per-brand, per-year pick (2026-12-01) — fixes BFCM 2026 having two
+    // rows (blank + brand-specific) being read as "2026 vs 2026".
+    return window.eventCurrentPrevious(rows);
   }
 
   function aggregateYear(rows, year) {
@@ -11944,7 +12012,19 @@ async function initSnsExternal() {
         const csv = await fetch(sheetCsvUrl(EVENTS_SHEET_ID, EVENTS_GID)).then(r => r.ok ? r.text() : '').catch(() => '');
         if (!isCsv(csv)) { setErr('Event dates not found on Events tab.'); return; }
         const rows = parseCsv(csv).filter(r => (r['Event Name'] || '').trim());
-        const last = rows[rows.length - 1] || null;
+        // 2026-12-01: last row that applies to THIS brand (skips rows that
+        // only list other brands), then that event+year resolved per brand —
+        // so a brand-specific row added at the bottom doesn't hijack it.
+        const applicable = rows.filter(window.evRowAppliesHere);
+        const lastRaw = applicable[applicable.length - 1] || null;
+        let last = null;
+        if (lastRaw) {
+          const lastName = (lastRaw['Event Name'] || '').trim();
+          const lastYear = (lastRaw.start_date || '').slice(0, 4);
+          const picks = window.eventYearPicks(rows.filter(r => (r['Event Name'] || '').trim() === lastName));
+          // No start_date yet (TBD row) → keep the raw row so the TBD handling below still works.
+          last = picks.find(pk => pk._year === lastYear) || lastRaw;
+        }
         if (!last) { setErr('Event dates not found on Events tab.'); return; }
 
         const rawName = (last['Event Name'] || '').trim();
@@ -15108,7 +15188,13 @@ function trfLoad() {
       e.s += num(r.sessions); e.u += num(r.units_ordered);
     });
     const col = (r, ...names) => { const k = Object.keys(r).find(h => names.includes(h.trim().toLowerCase())); return k ? String(r[k] || '').trim() : ''; };
-    _trf.events = parseCsvToRows(evCsv).map(r => {
+    // 2026-12-01: one row per event per year, resolved for this brand
+    // (brand-specific row beats the blank row; other brands' rows dropped).
+    const evRaw = parseCsvToRows(evCsv);
+    const evByName = {};
+    evRaw.forEach(r => { const nm = col(r, 'event name', 'event'); if (nm) (evByName[nm] = evByName[nm] || []).push(r); });
+    const evResolved = [].concat(...Object.values(evByName).map(list => window.eventYearPicks(list, trfNormDate)));
+    _trf.events = evResolved.map(r => {
       const start = trfNormDate(col(r, 'start_date', 'start date')), end0 = trfNormDate(col(r, 'end_date', 'end date')) || start;
       const flag = col(r, 'amazon featured event', 'amazon event').toUpperCase();
       return { name: col(r, 'event name', 'event'), start, end: end0 < start ? start : end0, amazon: flag ? flag.startsWith('Y') : true };
