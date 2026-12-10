@@ -215,6 +215,28 @@ nav > .nav-btn:not(.active):hover{color:#fff;}
 /* Brand Manager KPIs tab (Overview) — added 2026-10-05 */
 #ov-bm-kpis .kpi-card.bmk-pending .kpi-value{color:var(--muted);font-size:18px;}
 /* Overview KPI cards — LIVE tag + Projecting line (2026-11-02) */
+/* Overview Top Selling Products (ovtp) — ported 2026-12-10 from Skinuva */
+.ovtp-note{font-size:11px;font-style:italic;color:var(--muted);margin:2px 0 12px;}
+.ovtp-scroll{overflow-x:auto;}
+.ovtp-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;min-width:820px;}
+.ovtp-table thead th{background:var(--navy);color:#fff;text-align:left;padding:11px 12px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;}
+.ovtp-table thead th:first-child{border-top-left-radius:8px;}
+.ovtp-table thead th:last-child{border-top-right-radius:8px;}
+.ovtp-table tbody td{padding:12px 12px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--navy);}
+.ovtp-table tbody tr:nth-child(even) td{background:var(--bg);}
+.ovtp-table .ovtp-div{border-left:1px dashed rgba(0,31,96,0.18);}
+.ovtp-table thead th.ovtp-div{border-left:1px dashed rgba(255,255,255,0.35);}
+.ovtp-name{font-weight:700;font-family:var(--font-bold);}
+.ovtp-big{font-weight:700;font-family:var(--font-bold);font-size:13px;}
+.ovtp-sub{font-size:9.5px;color:var(--muted);margin-top:3px;white-space:nowrap;letter-spacing:.02em;}
+.ovtp-sub b{font-weight:700;color:var(--muted);text-transform:uppercase;font-size:9px;margin-right:2px;}
+.ovtp-up{color:#1db88a;font-weight:700;white-space:nowrap;}
+.ovtp-dn{color:#db372d;font-weight:700;white-space:nowrap;}
+.ovtp-flat{color:var(--muted);white-space:nowrap;}
+.ovtp-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-family:var(--font-bold);font-size:12px;}
+.ovtp-pill.good{background:rgba(36,233,163,0.16);color:#128a63;}
+.ovtp-pill.bad{background:rgba(219,55,45,0.12);color:#db372d;}
+.ovtp-pill.none{background:var(--bg2);color:var(--muted);}
 .kpi-live-tag{display:inline-flex;align-items:center;gap:5px;color:#1db88a;font-weight:700;}
 .kpi-live-tag .gt-live-dot{width:6px;height:6px;}
 .kpi-proj{font-size:14px;margin-top:3px;color:var(--navy);}
@@ -1508,33 +1530,29 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
         <a href="https://docs.google.com/spreadsheets/d/1SiYu8e2-Pfi14Aiuf6SAFytWVXb4_dtdNFT6wvLFPok/edit?gid=1608462008#gid=1608462008" target="_blank" rel="noopener"><span class="sheet-link-icon">📦</span>Amazon Orders</a>
         <a href="https://docs.google.com/spreadsheets/d/16mnFaFkTfXS4FzZ2mI5aoDKNrw8FWe8R8IUDnv3FHVs/edit?gid=267551179#gid=267551179" target="_blank" rel="noopener"><span class="sheet-link-icon">↩️</span>Amazon Returns</a>
         <a href="https://docs.google.com/spreadsheets/d/1N30haUFZkdv9rrvYuWwUhxEm0z7MGp1bz9F462aF-QI/edit?gid=862206070#gid=862206070" target="_blank" rel="noopener"><span class="sheet-link-icon">📣</span>Amazon Ad Orders</a>
+        <a href="https://docs.google.com/spreadsheets/d/13cN301QZxkEGy6-8LfdzB8zmsHhUKwZqz6lsXKUJcnI/edit?gid=1828047583#gid=1828047583" target="_blank" rel="noopener"><span class="sheet-link-icon">📣</span>Amazon Advertising Cache</a>
         <a href="https://docs.google.com/spreadsheets/d/1equxdiqpzonA5TgsrKzbrpq92QHyJP8kQ2RoUiYmank/edit?gid=279508185#gid=279508185" target="_blank" rel="noopener"><span class="sheet-link-icon">💰</span>Amazon Revenue</a>
-        <div style="border-top:1px solid var(--border2);margin:6px 4px;"></div>
-        <a href="https://docs.google.com/spreadsheets/d/1Wyc43am0EIk2OArL2EU8fP-EyHkhz-9-S5tcY3E60zw/edit?gid=597852778#gid=597852778" target="_blank" rel="noopener"><span class="sheet-link-icon">🌐</span>Website Orders</a>
-        <a href="https://docs.google.com/spreadsheets/d/1Wyc43am0EIk2OArL2EU8fP-EyHkhz-9-S5tcY3E60zw/edit?gid=1033366681#gid=1033366681" target="_blank" rel="noopener"><span class="sheet-link-icon">↩️</span>Website Returns</a>
-        <a href="https://docs.google.com/spreadsheets/d/1Wyc43am0EIk2OArL2EU8fP-EyHkhz-9-S5tcY3E60zw/edit?gid=7000599#gid=7000599" target="_blank" rel="noopener"><span class="sheet-link-icon">💰</span>Website Revenue</a>
-        <a href="https://docs.google.com/spreadsheets/d/1Wyc43am0EIk2OArL2EU8fP-EyHkhz-9-S5tcY3E60zw/edit?gid=219707263#gid=219707263" target="_blank" rel="noopener"><span class="sheet-link-icon">📣</span>Website Google Ads</a>
-        <a href="https://docs.google.com/spreadsheets/d/1Wyc43am0EIk2OArL2EU8fP-EyHkhz-9-S5tcY3E60zw/edit?gid=1841786277#gid=1841786277" target="_blank" rel="noopener"><span class="sheet-link-icon">🛒</span>Website Shopping/PMAX</a>
-        <div style="border-top:1px solid var(--border2);margin:6px 4px;"></div>
+        <a href="https://docs.google.com/spreadsheets/d/1trsHDgVSLprsOOjOuFWGZRDqVOV-eII3/edit?gid=332019976#gid=332019976" target="_blank" rel="noopener"><span class="sheet-link-icon">🎯</span>Goals</a>
         <div style="border-top:1px solid var(--border2);margin:6px 4px;"></div>
         <a href="https://docs.google.com/spreadsheets/d/1NNRTRQxQl2r4XivAvH700CC39p49GD2xfZlyRNqahGA/edit?gid=164358627#gid=164358627" target="_blank" rel="noopener"><span class="sheet-link-icon">🏷️</span>Master SKU List</a>
       </div>
     </div>
+    <!-- Hero — same three stats as Skinuva's (2026-12-10). MiGuard sells on
+         Amazon only, so Channels reads 1 once there are Amazon sales. -->
     <div class="brand-hero">
       <div class="brand-hero-left">
         <div class="brand-name" style="font-family:var(--font-subheader);font-weight:700;font-size:28px;">miguard</div>
         <div class="brand-tagline">Supplements · Amazon</div>
       </div>
       <div class="brand-hero-right">
-        <div class="hero-stat"><div class="hero-stat-val" id="ov-hero-revenue">$48.2K</div><div class="hero-stat-lbl" id="ov-hero-revenue-lbl">Month-to-Date Revenue</div></div>
-        <div class="hero-stat"><div class="hero-stat-val">1</div><div class="hero-stat-lbl">Channels</div></div>
-        <div class="hero-stat"><div class="hero-stat-val" id="ov-hero-skus">19</div><div class="hero-stat-lbl">Active SKUs (with Sales)</div></div>
+        <div class="hero-stat"><div class="hero-stat-val" id="ov-hero-revenue">—</div><div class="hero-stat-lbl" id="ov-hero-revenue-lbl">Month-to-Date Revenue</div></div>
+        <div class="hero-stat"><div class="hero-stat-val" id="ov-hero-channels">—</div><div class="hero-stat-lbl">Channels</div></div>
+        <div class="hero-stat"><div class="hero-stat-val" id="ov-hero-skus">—</div><div class="hero-stat-lbl">Active SKUs (with Sales)</div></div>
       </div>
     </div>
 
-    <!-- Overview tabs — added 2026-10-05 per Jaclyn: everything that was
-         already on this page now lives in the first tab ("Overview"), plus a
-         new "Projections & Goals" tab. -->
+    <!-- Overview tabs — layout matched to Skinuva's internal Overview
+         2026-12-10 per Jaclyn (Amazon only: no Website / Walmart). -->
     <div class="channel-tabs-row">
       <div class="channel-tabs">
         <button class="ch-tab active" onclick="showChannel('overview','ov-main',this)">Overview</button>
@@ -1544,34 +1562,19 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
     </div>
 
     <div class="channel-page active" id="ov-main">
-    <!-- MTD/Last Month toggle — added 2026-08-28 per Jaclyn, ported from
-         Skinuva's proven architecture (getOverviewPeriodConfig /
-         window.__overviewSelectPeriod / renderOverviewPeriodPills). -->
     <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:14px;">
       <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);">Period</span>
       <div class="period-pills" id="ov-period-pills" style="display:flex;background:var(--white);border:1px solid var(--border);border-radius:999px;padding:4px;gap:2px;"></div>
     </div>
 
-    <!-- Goals Tracker — added 2026-09-04 per Jaclyn. First pass/mockup,
-         explicitly framed as v1 — see the [qa] console notes throughout
-         the JS for the real data-structure quirks found while building
-         this (mid-sheet column relabeling, Website's currently-blank
-         Ads goal for the last 3 months). Sand background + navy accent
-         border added 2026-09-10 per Jaclyn, to stand out from the plain
-         white cards around it — matches the same sand "featured content"
-         treatment already established elsewhere in this design system
-         (Executive Summary, Accomplished cards). Split into two separate
-         cards (Amazon+Walmart / Website) + sized up, also 2026-09-10.
-         Section title moved outside/above the cards, per-card titles
-         simplified to just the channel name (no "Goals Tracker —"
-         prefix, no MTD/Last Full Month suffix — that's redundant with
-         the page's own period toggle right above this section). -->
-    <div class="card-title" style="font-size:16px;">Goal Tracker</div>
-    <div style="margin-bottom:22px;">
-      <div class="card" id="ov-goals-card-amz" style="margin-top:0;background:var(--sand);border:none;border-top:3px solid var(--navy);">
-        <div class="card-title" id="ov-goals-title-amz" style="font-size:16px;">Amazon</div>
-        <div id="ov-goals-body-amz" style="display:flex;gap:16px;">
-          <div style="color:var(--muted);flex:1;text-align:center;padding:20px;">Loading…</div>
+    <!-- Goal Tracker — Skinuva's card styling; numbers use the Medaltus Hub's
+         MiGuard Goal Tracker logic exactly (2026-12-10 per Jaclyn). -->
+    <div style="margin-bottom:20px;">
+      <div class="card-title" style="margin-bottom:10px;font-size:20px;">Goal Tracker</div>
+      <div class="card" id="ov-goal-tracker-card" style="background:var(--sand);border:none;border-top:3px solid var(--navy);margin-top:0;margin-bottom:0;">
+        <div class="card-title" style="font-size:17px;">Amazon</div>
+        <div id="ov-goal-tracker-body" style="display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:24px;">
+          <div style="text-align:center;color:var(--muted);font-size:12px;padding:20px 0;grid-column:1/-1;flex:1;">Loading…</div>
         </div>
       </div>
     </div>
@@ -1594,58 +1597,84 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
       <div class="kpi-card" id="ov-kpi-cancel"><div class="kpi-label">Cancellation Rate</div><div class="kpi-value">—</div><div class="kpi-mom flat">Loading…</div></div>
     </div>
 
-    <div class="ppc-card">
-      <div class="ppc-card-title">Ad Spend &amp; Sales by Type</div>
-      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
-        <div style="flex-shrink:0;text-align:center;">
-          <div style="width:200px;height:180px;position:relative;">
-            <canvas id="ov-adtype-chart"></canvas>
-          </div>
-          <div style="font-size:11px;font-weight:600;color:var(--muted);margin-top:6px;">Spend</div>
-        </div>
-        <div style="flex-shrink:0;text-align:center;">
-          <div style="width:200px;height:180px;position:relative;">
-            <canvas id="ov-adtype-sales-chart"></canvas>
-          </div>
-          <div style="font-size:11px;font-weight:600;color:var(--muted);margin-top:6px;">Sales</div>
-        </div>
-        <div style="flex:1;min-width:280px;overflow-x:auto;">
-          <table class="data-table">
-            <thead><tr><th>Ad Type</th><th># Campaigns</th><th>ACOS</th><th>Spend</th><th>Sales</th></tr></thead>
-            <tbody id="ov-adtype-tbody"><tr><td colspan="5" style="color:var(--muted);">Loading…</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="ppc-note" id="ov-adtype-note"></div>
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title">Channel Breakdown <span style="font-weight:400;color:var(--muted);" id="ov-channelbreak-title-suffix">(Amazon, Month to Date)</span></div>
+      <table class="data-table" style="width:100%;">
+        <thead><tr><th>Channel</th><th>Ad Spend</th><th>Ad Sales</th><th>Units</th><th>Total Orders</th><th>Revenue</th><th>AOV</th></tr></thead>
+        <tbody id="ov-channel-breakdown-tbody"><tr><td colspan="7" style="text-align:center;padding:20px;color:var(--muted);">Loading…</td></tr></tbody>
+      </table>
     </div>
 
     <div class="card" style="margin-bottom:20px;">
-      <div class="card-title">Top Selling Products <span style="font-weight:400;color:var(--muted);">(by Units, Month to Date)</span></div>
-      <table class="tp-table" style="width:100%;border-collapse:collapse;font-size:12px;">
+      <div class="card-title">Ad Spend by Type <span style="font-weight:400;color:var(--muted);">(Amazon — Sponsored Products / Brands / Display)</span></div>
+      <div id="ov-adtype-note" style="display:none;margin-bottom:12px;font-size:13px;color:var(--muted);"></div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+        <div style="flex:0 0 220px;width:220px;">
+          <div style="text-align:center;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">Ad Spend</div>
+          <div style="width:220px;height:220px;position:relative;">
+            <canvas id="chart-ov-adtype"></canvas>
+          </div>
+        </div>
+        <div style="flex:0 0 220px;width:220px;">
+          <div style="text-align:center;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">Ad Sales</div>
+          <div style="width:220px;height:220px;position:relative;">
+            <canvas id="chart-ov-adtype-sales"></canvas>
+          </div>
+        </div>
+        <div style="flex:1 1 320px;min-width:280px;overflow-x:auto;">
+          <table class="data-table" id="ov-adtype-table">
+            <thead><tr>
+              <th>Ad Type</th><th>Spend</th><th>Sales</th><th>Units</th><th>ACOS</th><th>Campaigns Running</th>
+            </tr></thead>
+            <tbody id="ov-adtype-tbody">
+              <tr><td colspan="6" style="text-align:center;color:var(--muted);">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:22px;">
+      <div class="card" style="margin-top:0;">
+        <div class="card-title" id="ov-donut-title">Revenue by Channel — Month to Date</div>
+        <div style="position:relative;height:200px;"><canvas id="chart-ov-donut"></canvas></div>
+      </div>
+      <div class="card" style="margin-top:0;">
+        <div class="card-title">Monthly Revenue Trend</div>
+        <div style="position:relative;height:200px;"><canvas id="chart-ov-trend"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title" style="margin-bottom:2px;">Top Selling Products <span style="font-weight:400;color:var(--muted);" id="ov-topproducts-title-suffix">(by Units, Amazon, Month to Date)</span></div>
+      <div class="ovtp-note" id="ov-topproducts-note">MOM% and YOY% compare the same days of last month / last year.</div>
+      <div class="ovtp-scroll">
+      <table class="ovtp-table">
         <thead>
-          <tr style="background:var(--navy);color:#fff;">
-            <th style="text-align:left;padding:8px 10px;">#</th>
-            <th style="text-align:left;padding:8px 10px;">Product</th>
-            <th style="text-align:left;padding:8px 10px;">Units</th>
-            <th style="text-align:left;padding:8px 10px;">Ads</th>
-            <th style="text-align:left;padding:8px 10px;">Organic</th>
-            <th style="text-align:left;padding:8px 10px;">Conv%</th>
+          <tr>
+            <th style="width:36px;">#</th>
+            <th>Product</th>
+            <th>Units</th>
+            <th>MOM%</th>
+            <th>YOY%</th>
+            <th class="ovtp-div">Sessions</th>
+            <th>Conv Rate</th>
           </tr>
         </thead>
-        <tbody id="ov-products-tbody"><tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">Loading…</td></tr></tbody>
+        <tbody id="ov-products-tbody"><tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted);">Loading…</td></tr></tbody>
       </table>
+      </div>
     </div>
 
     </div><!-- /ov-main -->
 
-    <!-- Projections & Goals — added 2026-10-05 per Jaclyn. Rendered by
-         window.initProjections(). -->
+    <!-- Projections & Goals — matched to Skinuva's tab 2026-12-10.
+         Rendered by window.initProjections(). -->
     <div class="channel-page" id="ov-projections">
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px;">
           <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
             <div class="card-title" id="proj-ads-title" style="margin-bottom:0;">Share of Sales</div>
-            <!-- View toggle — added 2026-11-02 per Jaclyn -->
             <div class="period-pills" id="proj-ads-pills" style="display:flex;background:var(--white);border:1px solid var(--border);border-radius:999px;padding:4px;gap:2px;">
               <button class="period-pill active" data-view="share" onclick="window._projAdsView && window._projAdsView('share')">Share of Sales</button>
               <button class="period-pill" data-view="organic" onclick="window._projAdsView && window._projAdsView('organic')">Organic Sales</button>
@@ -1670,17 +1699,12 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
             <tbody id="proj-quarter-tbody"><tr><td style="color:var(--muted);">Loading…</td></tr></tbody>
           </table>
         </div>
-        <div class="ppc-note">ℹ Amazon orders, excluding cancelled, pending and Vine — same rules as the Sales &gt; Amazon tab. Inventory Available is today's figure (FBA + inbound receiving + seller-fulfilled − reserved), same as the Inventory page. The quarter in progress appears once it ends.</div>
+        <div class="ppc-note">ℹ US Amazon orders, excluding cancelled, pending and Vine — same rules as the Sales &gt; Amazon tab. Products are the catalog SKUs on the Product Short Name sheet; any other ASIN is grouped into "Other" so the Total matches all Amazon sales. Inventory Available is today's Amazon figure (FBA + inbound receiving + seller-fulfilled − reserved); Consignment is today's available consignment units (same as the Inventory page). The quarter in progress appears once it ends.</div>
       </div>
     </div>
 
-    <!-- Brand Manager KPIs — added 2026-10-05 per Jaclyn, from her 5-category
-         framework (Organic Performance, Conversion, SEO / Discoverability,
-         Strategic Execution, Retail Readiness / Risk). Top row = the 5 scored
-         KPIs; below, every supporting metric with its calculation. Metrics
-         that depend on data that isn't in any sheet yet (initiatives, issue
-         log, promo plan, CVR target, SMART goals) are shown as "Needs input"
-         rather than guessed. Rendered by window.initBmKpis(). -->
+    <!-- Brand Manager KPIs — matched to Skinuva's tab 2026-12-10. Rendered by
+         window.initBmKpis(). -->
     <div class="channel-page" id="ov-bm-kpis">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
         <div class="card-title" style="margin-bottom:0;font-size:16px;">Brand Manager KPIs</div>
@@ -1689,12 +1713,8 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
       <div class="section-label" style="margin-top:0;">Scored KPIs</div>
       <div class="kpi-row" id="bmk-scored" style="grid-template-columns:repeat(5,1fr);"><div style="color:var(--muted);font-size:12px;">Loading…</div></div>
       <div id="bmk-categories"></div>
-      <div class="card" id="bmk-smart">
-        <div class="card-title">Brand-Specific SMART KPIs <span style="font-weight:400;color:var(--muted);">(2–3 per quarter)</span></div>
-        <div class="bmk-needs">Needs input — the quarter's 2–3 SMART goals from the strategy sheet (goal, target, due date, status).</div>
-      </div>
+      <div class="card" id="bmk-smart"></div>
     </div>
-
   </div>
 
   <!-- ══ INVENTORY ══ -->
@@ -15048,8 +15068,15 @@ window.renderAmazonFeesKpi = async function (cardId, year, month, prevYear, prev
 // monthUnits:{ym:units}, syncStart }.
 // ═══════════════════════════════════════════════════════════════════
 window.getAmazonMonthlySales = function () {
+  // UPDATED 2026-12-10 — same return shape as Skinuva's version (byAsinMonth +
+  // OTHER_KEY), so Projections & Goals and Brand Manager KPIs run Skinuva's
+  // code. products = MiGuard catalog SKUs on Amazon (Product Short Name
+  // sheet), one per ASIN. Orders on any other ASIN are kept in the totals and
+  // grouped under OTHER_KEY (Amazon.com only — any .ca order is left out, as
+  // before). bySkuMonth is still returned for anything that used it.
   if (window._amzMonthlySalesPromise) return window._amzMonthlySalesPromise;
   window._amzMonthlySalesPromise = (async function () {
+    const OTHER_KEY = '__OTHER__';
     const amt = v => parseFloat(String(v == null ? '' : v).replace(/[$,]/g, '')) || 0;
     const nd = v => {
       v = String(v || '').trim();
@@ -15061,38 +15088,44 @@ window.getAmazonMonthlySales = function () {
     const cfgOf = k => window.SHEET_CFG[k] || {};
     const csvOf = k => fetch(ovCsvUrl(cfgOf(k).fileId || '', cfgOf(k).gid || '') + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : '').catch(() => '');
     const [master, syncCsv, histCsv] = await Promise.all([getProductMaster(), csvOf('SHEET_ORDERS'), csvOf('SHEET_ORDERS_HISTORICAL')]);
+    const seenAsin = new Set();
     const products = Object.values(master.bySku)
       .filter(e => (e.brand || '').trim().toLowerCase() === 'miguard' && (e.channel || '').toLowerCase().includes('amazon') && (!e.skuType || e.skuType.toUpperCase() === 'CATALOG'))
-      .sort((a, b) => a.sku.localeCompare(b.sku));
+      .sort((a, b) => a.sku.localeCompare(b.sku))
+      .filter(e => { if (!e.asin || seenAsin.has(e.asin)) return false; seenAsin.add(e.asin); return true; });
     const asinToSku = {};
     products.forEach(p => { if (p.asin) asinToSku[p.asin] = p.sku; });
     const valid = r => {
-      const s = (r.status || '').trim().toLowerCase();
-      if (s === 'cancelled' || s === 'pending') return false;
+      const st = (r.status || '').trim().toLowerCase();
+      if (st === 'cancelled' || st === 'pending') return false;
       if ((r.promotion_ids || '').toLowerCase().includes('vine')) return false;
+      const mk = (r.marketplace || '').trim().toLowerCase();
+      if (mk && mk !== 'amazon.com') return false;
       const b = (r.brand || '').trim().toLowerCase();
       return !b || b === 'miguard';
     };
     const prep = rows => rows.map(r => ({ r, d: nd(r.date) })).filter(x => x.d);
     const sync = prep(parseCsvToRows(syncCsv)), hist = prep(parseCsvToRows(histCsv));
     const syncStart = sync.reduce((m, x) => (!m || x.d < m ? x.d : m), '');
-    const bySkuMonth = {}, monthTotal = {}, monthUnits = {};
+    const byAsinMonth = {}, bySkuMonth = {}, monthTotal = {}, monthUnits = {};
     const add = (list, useMonth) => list.forEach(({ r, d }) => {
       const ym = d.substring(0, 7);
       if (!useMonth(ym) || !valid(r)) return;
-      const sku = asinToSku[(r.asin || '').trim().toUpperCase()];
-      if (!sku) return; // not a MiGuard US Amazon product (e.g. .ca orders)
+      const asin = (r.asin || '').trim().toUpperCase();
+      const sku = asinToSku[asin];
+      const key = sku ? asin : OTHER_KEY;
       const units = parseInt(r.unit_count, 10) || 0, sales = amt(r.item_price);
-      const m = bySkuMonth[ym] = bySkuMonth[ym] || {};
-      const s = m[sku] = m[sku] || { units: 0, sales: 0 };
-      s.units += units; s.sales += sales;
+      const m = byAsinMonth[ym] = byAsinMonth[ym] || {};
+      const e = m[key] = m[key] || { units: 0, sales: 0 };
+      e.units += units; e.sales += sales;
+      if (sku) { const ms = bySkuMonth[ym] = bySkuMonth[ym] || {}; const es = ms[sku] = ms[sku] || { units: 0, sales: 0 }; es.units += units; es.sales += sales; }
       monthTotal[ym] = (monthTotal[ym] || 0) + sales;
       monthUnits[ym] = (monthUnits[ym] || 0) + units;
     });
     const syncCovers = ym => !!syncStart && `${ym}-01` >= syncStart;
     add(sync, ym => syncCovers(ym));
     add(hist, ym => !syncCovers(ym));
-    return { products, bySkuMonth, monthTotal, monthUnits, syncStart };
+    return { products, byAsinMonth, bySkuMonth, monthTotal, monthUnits, syncStart, OTHER_KEY };
   })().catch(err => { window._amzMonthlySalesPromise = null; throw err; });
   return window._amzMonthlySalesPromise;
 };
@@ -15525,41 +15558,75 @@ window.initProjections = function () {
     const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const amt = v => parseFloat(String(v == null ? '' : v).replace(/[$,]/g, '')) || 0;
-    const nd = v => {
-      v = String(v || '').trim();
-      if (/^\d{4}-\d{2}/.test(v)) return v.substring(0, 10);
-      const p = v.split('/');
-      if (p.length === 3) return `${p[2].length === 2 ? '20' + p[2] : p[2]}-${p[0].padStart(2, '0')}-${p[1].padStart(2, '0')}`;
-      return '';
-    };
     const cfgOf = k => window.SHEET_CFG[k] || {};
-    const csvOf = k => fetch(ovCsvUrl(cfgOf(k).fileId || '', cfgOf(k).gid || '') + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : '').catch(() => '');
+    const csvOf = k => fetch(ovCsvUrl(cfgOf(k).fileId || '', cfgOf(k).gid || '')).then(r => r.ok ? r.text() : '').catch(() => '');
     const tbody = document.getElementById('proj-quarter-tbody');
     try {
-      const [sales, adCsv, invCsv] = await Promise.all([
-        window.getAmazonMonthlySales(), csvOf('SHEET_STEWARDSHIP_SUMMARY'), csvOf('SHEET_PRODUCT_INVENTORY'),
+      // MATCHED TO SKINUVA 2026-12-10 per Jaclyn (was: Stewardship Summary
+      // ad_sales). Ad sales = MiGuard's Goals tab "PPC Sales" (column I, one
+      // row per month back to Jan-25), and the Advertising Cache (miguard
+      // tab, SP+SB+SD) for any month the Goals tab hasn't been filled in for.
+      const GOALS_FILE = '1trsHDgVSLprsOOjOuFWGZRDqVOV-eII3', GOALS_GID = '332019976', GOALS_COL_PPC_SALES = 8;
+      // Goal columns — same cells the Goal Tracker reads on MiGuard's tab
+      // (Q = Organic Sales goal, X = Ad Sales goal).
+      const GOALS_COL_ORGANIC_GOAL = 16, GOALS_COL_ADS_GOAL = 23;
+      const goalByMonth = { organic: {}, ad: {} };
+      const [sales, goalsCsvP, advCsvP, invCsv, consCsv] = await Promise.all([
+        window.getAmazonMonthlySales(),
+        fetch(ovCsvUrl(GOALS_FILE, GOALS_GID)).then(r => r.ok ? r.text() : '').catch(() => ''),
+        csvOf('SHEET_ADVERTISING'), csvOf('SHEET_PRODUCT_INVENTORY'), csvOf('SHEET_CONSIGNMENT_INVENTORY'),
       ]);
-      const { products, bySkuMonth, monthTotal, syncStart } = sales;
-
-
-      // Last full month (the month before today's).
+      const { products, byAsinMonth, monthTotal, syncStart, OTHER_KEY } = sales;
+      // Consignment — added 2026-10-05 per Jaclyn. Same sheet + rules as the
+      // Inventory page's Consignment column and the Home "Units On Hand" KPI:
+      // "available" column, consignment rows only (C- prefix stripped). A
+      // product's SKU is matched on its base SKU (e.g. SVA0001-stickerless →
+      // C-SVA0001); listings with no own consignment row (e.g. a 2-pack)
+      // show "—" so the same units are never counted twice.
+      // MiGuard's consignment tab lists the plain SKU (MIG0001), so both
+      // "C-MIG0001" and "MIG0001" are read as consignment rows here.
+      const consBySku = {};
+      parseCsvToRows(consCsv).forEach(r => {
+        const sku = String(r.sku || '').trim().toUpperCase().replace(/^C-/, '');
+        if (!sku) return;
+        consBySku[sku] = (consBySku[sku] || 0) + (parseFloat(String(r.available || '').replace(/,/g, '')) || 0);
+      });
+      const consFor = sku => {
+        const base = String(sku || '').trim().toUpperCase().replace(/-(STICKERLESS|STICKER|SF)$/, '');
+        return base in consBySku ? consBySku[base] : null;
+      };
       const now = new Date();
       const lastFull = new Date(now.getFullYear(), now.getMonth() - 1, 1);
       const ymOf = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
 
       // ── 1) Ad vs. Organic share of sales ──
-      // CHANGED 2026-10-05 per Jaclyn: ad sales now come from the Stewardship
-      // Summary sheet's ad_sales column (col O), which has history back to
-      // 2025 — not the Amazon ad summary sheet (May 2026 on only). Total sales
-      // is unchanged (the order-based monthly totals the table uses).
-      // Organic share = (total − ad sales) ÷ total. A month with a blank
-      // ad_sales cell is left as a gap on both lines rather than shown as 0%.
-      const adByMonth = {};
-      parseCsvToRows(adCsv).forEach(r => {
+      // A month with a blank ad_sales cell is a gap on both lines, not 0%.
+      const adByMonth = {}, adSrc = {};
+      // Goals sheet: positional (its header rows aren't usable), column A =
+      // "Mon-YY", quote-aware split so " $ 15,903.99 " stays one cell.
+      const splitRow = line => { const out = []; let cur = '', q = false; for (let i = 0; i < line.length; i++) { const c = line[i]; if (c === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; } else if (c === ',' && !q) { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out; };
+      String(goalsCsvP || '').replace(/\r/g, '').split('\n').forEach(line => {
+        const cols = splitRow(line);
+        const mm = String(cols[0] || '').trim().match(/^([A-Za-z]{3})-(\d{2})$/); if (!mm) return;
+        const mi = MONTHS.indexOf(mm[1].charAt(0).toUpperCase() + mm[1].slice(1).toLowerCase()); if (mi < 0) return;
+        const k = `20${mm[2]}-${String(mi + 1).padStart(2, '0')}`;
+        // MiGuard's column Q held a different figure before its "Organic
+        // Sales" heading row (Jun-26); organic goals are read only after it.
+        if (/^organic sales$/i.test(String(cols[GOALS_COL_ORGANIC_GOAL] || '').trim())) goalByMonth.organic = {};
+        [['organic', GOALS_COL_ORGANIC_GOAL], ['ad', GOALS_COL_ADS_GOAL]].forEach(([view, col]) => {
+          const g = parseFloat(String(cols[col] || '').replace(/[$,]/g, '').trim());
+          if (!isNaN(g) && g > 0) goalByMonth[view][k] = g;
+        });
+        const raw = String(cols[GOALS_COL_PPC_SALES] || '').replace(/[^0-9.\-]/g, '');
+        if (raw === '' || !parseFloat(raw)) return;
+        adByMonth[k] = parseFloat(raw); adSrc[k] = 'goals';
+      });
+      parseCsvToRows(advCsvP).forEach(r => {
         const y = parseInt(r.year, 10), m = parseInt(r.month, 10);
-        const raw = String(r.ad_sales == null ? '' : r.ad_sales).trim();
+        const raw = String(r.sales == null ? '' : r.sales).trim();
         if (!y || !m || raw === '') return;
-        adByMonth[`${y}-${String(m).padStart(2, '0')}`] = amt(raw);
+        const k = `${y}-${String(m).padStart(2, '0')}`;
+        if (!(k in adByMonth)) { adByMonth[k] = amt(raw); adSrc[k] = 'cache'; }
       });
       const months12 = [];
       for (let i = 11; i >= 0; i--) months12.push(new Date(lastFull.getFullYear(), lastFull.getMonth() - i, 1));
@@ -15573,13 +15640,13 @@ window.initProjections = function () {
         }
         return { label: `${MONTHS[dt.getMonth()]} '${String(dt.getFullYear()).slice(2)}`, ym, pct, orgPct, adSales, total };
       });
-      // ── Share of Sales / Organic Sales / Ad Sales toggle (2026-11-02 per Jaclyn) ──
+      // ── Share of Sales / Organic Sales / Ad Sales toggle (ported from MiGuard 2026-11-16 per Jaclyn) ──
       // Share of Sales = the original 12-month Ad % vs Organic % chart.
       // Organic Sales / Ad Sales = monthly $, Jan–Dec on the x-axis, one line
       // per year for every year with data (same layout + colors as the Sales
       // page chart: current year green/filled, then navy, sand, grey).
-      // Same sources and rules as Share of Sales: ad $ = Stewardship Summary
-      // ad_sales, organic $ = Amazon order total − ad $. Full months only (the
+      // Same sources and rules as Share of Sales: ad $ = Goals sheet PPC Sales (Advertising Cache fallback)
+      // organic $ = Amazon order total − ad $. Full months only (the
       // month in progress is left off, like the Sales page); a month with no
       // ad_sales value is a gap on both views, never a 0.
       const PROJ_YEAR_COLORS = [
@@ -15628,7 +15695,7 @@ window.initProjections = function () {
           if (typeof window.renderExternalLegend === 'function') window.renderExternalLegend(window._projAdsPctChart, 'legend-proj-ads');
         }
         const gaps = pts.filter(p => p.pct == null).map(p => p.label);
-        if (noteEl) noteEl.textContent = 'ℹ Ad sales from the Stewardship Summary sheet (ad_sales, column O); total sales from Amazon orders, same as the table below.' + (gaps.length ? ' No ad_sales value yet for: ' + gaps.join(', ') + ' — those months are left blank.' : '');
+        if (noteEl) noteEl.textContent = 'ℹ Ad sales from the Goals sheet (PPC Sales column), or the Advertising Cache for months not filled in there yet; total sales from Amazon orders, same as the table below.' + (gaps.length ? ' No ad sales value yet for: ' + gaps.join(', ') + ' — those months are left blank.' : '');
           return;
         }
 
@@ -15643,12 +15710,25 @@ window.initProjections = function () {
           const y = parseInt(ym.substring(0, 4), 10), m = parseInt(ym.substring(5, 7), 10);
           (byYear[y] = byYear[y] || Array(12).fill(null))[m - 1] = v;
         });
+        // Goal lines (2026-12-10 per Jaclyn): each year that has goals in the
+        // Goals sheet gets a dashed line in that year's color, right after its
+        // actual line. Goals are drawn for every month they're set, including
+        // the month in progress and later months, so the actual markers can be
+        // read against them. The actual lines are unchanged.
+        const goalYear = {};
+        Object.keys(goalByMonth[view]).forEach(ym => {
+          const y = parseInt(ym.substring(0, 4), 10), m = parseInt(ym.substring(5, 7), 10);
+          (goalYear[y] = goalYear[y] || Array(12).fill(null))[m - 1] = goalByMonth[view][ym];
+        });
+        Object.keys(goalYear).forEach(y => { if (!byYear[y]) byYear[y] = Array(12).fill(null); });
         const years = Object.keys(byYear).map(Number).sort((x, y) => y - x); // newest first
         const fmtK = v => v == null ? '' : '$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v));
         const fmtFull = v => '$' + Math.round(v || 0).toLocaleString();
-        const datasets = years.map((yr, i) => {
+        const datasets = [];
+        years.forEach((yr, i) => {
           const c = PROJ_YEAR_COLORS[Math.min(i, PROJ_YEAR_COLORS.length - 1)];
-          return { label: String(yr), data: byYear[yr], borderColor: c.border, backgroundColor: c.bg, fill: c.fill, pointRadius: 2, tension: 0.3, borderWidth: 2.5, spanGaps: false };
+          datasets.push({ label: String(yr), data: byYear[yr], borderColor: c.border, backgroundColor: c.bg, fill: c.fill, pointRadius: 2, tension: 0.3, borderWidth: 2.5, spanGaps: false });
+          if (goalYear[yr]) datasets.push({ label: `${yr} Goal`, data: goalYear[yr], borderColor: c.border, backgroundColor: 'transparent', fill: false, borderDash: [6, 5], pointRadius: 0, pointHoverRadius: 3, tension: 0, borderWidth: 2, spanGaps: false, _goalLine: true });
         });
         window._projAdsPctChart = new Chart(canvas, {
           type: 'line',
@@ -15659,7 +15739,13 @@ window.initProjections = function () {
             plugins: {
               legend: { display: false },
               tooltip: { callbacks: {
-                label: ctx => ctx.parsed.y == null ? null : ` ${ctx.dataset.label}: ${fmtFull(ctx.parsed.y)}`,
+                label: ctx => {
+                  if (ctx.parsed.y == null) return null;
+                  if (ctx.dataset._goalLine) return ` ${ctx.dataset.label}: ${fmtFull(ctx.parsed.y)}`;
+                  // Actual vs that month's goal, when one is set.
+                  const g = goalYear[ctx.dataset.label] ? goalYear[ctx.dataset.label][ctx.dataIndex] : null;
+                  return ` ${ctx.dataset.label}: ${fmtFull(ctx.parsed.y)}` + (g ? ` (${Math.round(ctx.parsed.y / g * 100)}% of goal)` : '');
+                },
               } },
             },
             scales: {
@@ -15669,30 +15755,33 @@ window.initProjections = function () {
           },
         });
         if (typeof window.renderExternalLegend === 'function') window.renderExternalLegend(window._projAdsPctChart, 'legend-proj-ads');
-        if (noteEl) noteEl.textContent = view === 'ad'
-          ? 'ℹ Monthly ad sales from the Stewardship Summary sheet (ad_sales, column O), full months only. Months with no ad_sales value are left blank.'
-          : 'ℹ Monthly organic sales = Amazon order total (same as the table below) − ad sales from the Stewardship Summary sheet, full months only. Months with no ad_sales value are left blank.';
+        if (noteEl) noteEl.textContent = (view === 'ad'
+          ? 'ℹ Monthly ad sales from the Goals sheet (PPC Sales column), or the Advertising Cache for months not filled in there yet. Full months only.'
+          : 'ℹ Monthly organic sales = Amazon order total (same as the table below) − ad sales (Goals sheet PPC Sales, or the Advertising Cache where that\'s blank). Full months only; months without an order total are left blank.')
+          + ' Dashed lines = monthly ' + (view === 'ad' ? 'Ad Sales' : 'Organic Sales') + ' goals from the Goals sheet (column ' + (view === 'ad' ? 'X' : 'Q') + '), the same goals the Goal Tracker uses.';
       }
       window._projAdsView = renderProjAdsChart;
       renderProjAdsChart('share');
 
       // ── 2) Sales by Quarter ──
-      // Inventory Available = latest Products Cache snapshot, same formula as the Inventory page.
+      // Inventory Available = latest Products Cache snapshot (US rows, by
+      // ASIN): FBA fulfillable + inbound receiving + seller-fulfilled − reserved.
       const invRows = parseCsvToRows(invCsv);
       const latestInvDate = invRows.reduce((m, r) => ((r.date || '') > m ? r.date : m), '');
-      const availBySku = {};
+      const availByAsin = {};
       invRows.filter(r => r.date === latestInvDate).forEach(r => {
-        const sku = (r.sku || '').trim().toUpperCase().replace(/-SF$/i, '');
-        const a = (parseInt(r.fulfillable_quantity, 10) || 0) + (parseInt(r.inbound_receiving, 10) || 0)
+        const sku = (r.sku || '').trim().toUpperCase(), asin = (r.asin || '').trim().toUpperCase();
+        if (!asin || /-CA$/.test(sku) || /^C-/.test(sku)) return;
+        const a = (parseInt(r.fulfillable_quantity, 10) || 0) + (parseInt(r.inbound_receiving_quantity || r.inbound_receiving, 10) || 0)
                 + (parseInt(r.seller_fulfilled_quantity, 10) || 0) - (parseInt(r.reserved_quantity, 10) || 0);
-        availBySku[sku] = (availBySku[sku] || 0) + a;
+        availByAsin[asin] = (availByAsin[asin] || 0) + a;
       });
 
-      // Completed quarters that are fully covered by order data.
-      const dataMonths = Object.keys(bySkuMonth).sort();
+      // Completed quarters fully covered by order data.
+      const dataMonths = Object.keys(byAsinMonth).sort();
       const firstDataMonth = dataMonths[0];
       const quarters = [];
-      const lastQ = Math.floor(lastFull.getMonth() / 3); // quarter index of the last full month
+      const lastQ = Math.floor(lastFull.getMonth() / 3);
       let qy = lastFull.getFullYear(), qi = (lastFull.getMonth() % 3 === 2) ? lastQ : lastQ - 1;
       if (qi < 0) { qi = 3; qy--; }
       for (let n = 0; n < 8; n++) {
@@ -15703,31 +15792,32 @@ window.initProjections = function () {
       }
       const pills = document.getElementById('proj-quarter-pills');
       const fmtMoney = v => '$' + (v || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const rowsDef = products.map(p => ({ key: p.asin, sku: p.sku, name: p.name, avail: availByAsin[p.asin], cons: consFor(p.sku) }))
+        .concat([{ key: OTHER_KEY, sku: '—', name: 'Other (bundles, retired & non-catalog ASINs)', avail: null, cons: null, other: true }]);
       function renderQuarter(idx) {
         const q = quarters[idx];
         if (pills) pills.innerHTML = quarters.map((qq, i) => `<button class="period-pill${i === idx ? ' active' : ''}" onclick="window._projSelectQuarter(${i})">${esc(qq.label)}</button>`).join('');
         const mLabel = ym => MONTHS[parseInt(ym.substring(5, 7), 10) - 1];
-        document.getElementById('proj-quarter-thead').innerHTML = '<tr><th>SKU</th><th>Product</th><th>Inventory Available</th>' +
+        document.getElementById('proj-quarter-thead').innerHTML = '<tr><th>SKU</th><th>Product</th><th>Inventory Available</th><th>Consignment</th>' +
           q.months.map(ym => `<th>${mLabel(ym)} Units</th><th>${mLabel(ym)} Sales $</th>`).join('') +
           `<th>Q${q.label.substring(1, 2)} Units</th><th>Q${q.label.substring(1, 2)} Sales $</th></tr>`;
-        const totals = { avail: 0, months: q.months.map(() => ({ units: 0, sales: 0 })), units: 0, sales: 0 };
-        const rowsHtml = products.map(p => {
-          const avail = availBySku[p.sku];
-          if (avail != null) totals.avail += avail;
+        const totals = { avail: 0, cons: 0, months: q.months.map(() => ({ units: 0, sales: 0 })), units: 0, sales: 0 };
+        const rowsHtml = rowsDef.map(p => {
+          if (p.avail != null) totals.avail += p.avail;
+          if (p.cons != null) totals.cons += p.cons;
           let qu = 0, qs = 0;
           const cells = q.months.map((ym, i) => {
-            const v = (bySkuMonth[ym] && bySkuMonth[ym][p.sku]) || { units: 0, sales: 0 };
+            const v = (byAsinMonth[ym] && byAsinMonth[ym][p.key]) || { units: 0, sales: 0 };
             qu += v.units; qs += v.sales;
             totals.months[i].units += v.units; totals.months[i].sales += v.sales;
             return `<td>${v.units.toLocaleString()}</td><td>${fmtMoney(v.sales)}</td>`;
           }).join('');
           totals.units += qu; totals.sales += qs;
-          return `<tr><td style="font-family:var(--mono);">${esc(p.sku)}</td><td>${esc((p.name || '').trim())}</td><td>${avail == null ? '—' : avail.toLocaleString()}</td>${cells}<td><strong>${qu.toLocaleString()}</strong></td><td><strong>${fmtMoney(qs)}</strong></td></tr>`;
+          if (p.other && !qu && !qs) return '';
+          return `<tr${p.other ? ' style="color:var(--muted);"' : ''}><td style="font-family:var(--mono);">${esc(p.sku)}</td><td>${esc((p.name || '').trim())}</td><td>${p.avail == null ? '—' : p.avail.toLocaleString()}</td><td>${p.cons == null ? '—' : p.cons.toLocaleString()}</td>${cells}<td><strong>${qu.toLocaleString()}</strong></td><td><strong>${fmtMoney(qs)}</strong></td></tr>`;
         }).join('');
-        const totalRow = products.length > 1
-          ? `<tr style="background:var(--bg2);font-weight:700;"><td colspan="2">Total</td><td>${totals.avail.toLocaleString()}</td>${totals.months.map(m => `<td>${m.units.toLocaleString()}</td><td>${fmtMoney(m.sales)}</td>`).join('')}<td>${totals.units.toLocaleString()}</td><td>${fmtMoney(totals.sales)}</td></tr>`
-          : '';
-        tbody.innerHTML = rowsHtml + totalRow || '<tr><td style="color:var(--muted);">No products found.</td></tr>';
+        const totalRow = `<tr style="background:var(--bg2);font-weight:700;"><td colspan="2">Total</td><td>${totals.avail.toLocaleString()}</td><td>${totals.cons.toLocaleString()}</td>${totals.months.map(m => `<td>${m.units.toLocaleString()}</td><td>${fmtMoney(m.sales)}</td>`).join('')}<td>${totals.units.toLocaleString()}</td><td>${fmtMoney(totals.sales)}</td></tr>`;
+        tbody.innerHTML = rowsHtml ? rowsHtml + totalRow : '<tr><td style="color:var(--muted);">No products found.</td></tr>';
       }
       window._projSelectQuarter = renderQuarter;
       if (!quarters.length) {
@@ -15735,7 +15825,7 @@ window.initProjections = function () {
       } else {
         renderQuarter(quarters.length - 1);
       }
-      console.log('[Projections][qa] sync covers from', syncStart, '| months w/ data:', dataMonths.join(', '), '| quarters:', quarters.map(q => q.label).join(', '), '| ad/organic % :', pts.map(p => p.label + '=' + p.pct + '/' + p.orgPct).join(', '));
+      console.log('[Projections][qa] sync covers from', syncStart, '| months w/ data:', dataMonths.join(', '), '| quarters:', quarters.map(q => q.label).join(', '), '| roster:', products.length, '| ad/organic % :', pts.map(p => p.label + '=' + p.pct + '/' + p.orgPct).join(', '));
     } catch (err) {
       console.error('[Projections]', err);
       window._projPromise = null; // allow retry
@@ -15762,58 +15852,73 @@ window.initBmKpis = function () {
   if (window._bmkPromise) return window._bmkPromise;
   window._bmkPromise = (async function () {
     const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const amt = v => parseFloat(String(v == null ? '' : v).replace(/[$,()]/g, '')) || 0;
+    const amt = v => parseFloat(String(v == null ? '' : v).replace(/[$,()\s]/g, '')) || 0;
     const cfgOf = k => window.SHEET_CFG[k] || {};
-    const csvOf = (fid, gid) => fetch(ovCsvUrl(fid || '', gid || '') + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : '').catch(() => '');
+    const csvOf = (fid, gid) => fetch(ovCsvUrl(fid || '', gid || '')).then(r => r.ok ? r.text() : '').catch(() => '');
     const csvKey = k => csvOf(cfgOf(k).fileId, cfgOf(k).gid);
     const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const scoredEl = document.getElementById('bmk-scored');
     const catsEl = document.getElementById('bmk-categories');
+    const smartEl = document.getElementById('bmk-smart');
     try {
+      // MATCHED TO SKINUVA'S BRAND MANAGER KPIs 2026-12-10 per Jaclyn.
       // Quarterly strategy sheets — one workbook per quarter, MiGuard's tab.
       // Add a line here when next quarter's workbook exists. Sections and
       // columns are found by their header text, so row positions can move.
       const STRATEGY_SHEETS = {
         '2026-Q4': { fileId: '1jPHJv05jfck8yM8L_6-g8vO5Sz4vEaGD8SZBxQzlPFQ', gid: '2020895447', label: "Q4' 2026 Strategies" },
       };
+      const GOALS_FILE = '1trsHDgVSLprsOOjOuFWGZRDqVOV-eII3', GOALS_TAB = '332019976'; // same tab the Goal Tracker reads
+      const GOAL_COL_ORG_SALES = 16; // Q — organic $ goal
+      const GOAL_COL_ORG_UNITS = 17; // R — organic unit goal
+      const comp = cfgOf('SHEET_COMPETITOR');
+      // MiGuard has one product type. SHEET_COMPETITOR carries no category
+      // list for MiGuard, so its one Competitor Research tab (the same gid the
+      // Listing Audit and Insights > Products read) is used.
+      const compTabs = Object.keys(comp.categories || {}).length ? Object.entries(comp.categories) : [['MiGuard', '1255461233']];
+
       const stratKeys = Object.keys(STRATEGY_SHEETS);
-      const stratCsvs = await Promise.all(stratKeys.map(k => csvOf(STRATEGY_SHEETS[k].fileId, STRATEGY_SHEETS[k].gid)));
-      const [sales, stewCsv, goalsCsv, bizCsv, compCsv, kwCsv, pcCsv] = await Promise.all([
-        window.getAmazonMonthlySales(),
-        csvKey('SHEET_STEWARDSHIP_SUMMARY'),
-        csvOf('1trsHDgVSLprsOOjOuFWGZRDqVOV-eII3', '332019976'), // MiGuard goals tab (same one the Goal Tracker reads)
-        csvKey('SHEET_BUSINESS_REPORT'),
-        // Competitor Research "2.1 Refine" tab — SHEET_COMPETITOR's gid is blank in
-        // the config, so this uses the same tab gid the Listing Audit and
-        // Insights > Products already read (COMPETITOR_GID_BY_PRODUCT_TYPE.miguard).
-        csvOf(cfgOf('SHEET_COMPETITOR').fileId, '1255461233'),
-        csvKey('SHEET_KEYWORD_TRACKER'),
-        csvKey('SHEET_PRODUCT_INVENTORY'),
+      const [stratCsvs, compCsvs, base] = await Promise.all([
+        Promise.all(stratKeys.map(k => csvOf(STRATEGY_SHEETS[k].fileId, STRATEGY_SHEETS[k].gid))),
+        Promise.all(compTabs.map(([, gid]) => csvOf(comp.fileId, gid))),
+        Promise.all([
+          window.getAmazonMonthlySales(),
+          csvKey('SHEET_STEWARDSHIP_SUMMARY'), csvOf(GOALS_FILE, GOALS_TAB), csvKey('SHEET_BUSINESS_REPORT'),
+          csvKey('SHEET_KEYWORD_TRACKER'), csvKey('SHEET_PRODUCT_INVENTORY'),
+        ]),
       ]);
+      const [sales, stewCsv, goalsCsv, bizCsv, kwCsv, pcCsv] = base;
       const { products, monthTotal, monthUnits } = sales;
       const ymKey = (y, m) => `${y}-${String(m).padStart(2, '0')}`;
 
-      // Stewardship: ad_sales (col O) + ad_units per month. Blank ad_sales = unknown.
+      // Sales/units + LIVE catalog roster come from window.getAmazonMonthlySales()
+      // (shared with Projections & Goals, so the two tabs always agree).
+
+      // ── Stewardship: ad_sales + ad_units per month. Blank = unknown. ──
       const adSales = {}, adUnits = {};
       parseCsvToRows(stewCsv).forEach(r => {
         const y = parseInt(r.year, 10), m = parseInt(r.month, 10);
         if (!y || !m) return;
         const k = ymKey(y, m);
-        if (String(r.ad_sales || '').trim() !== '') adSales[k] = amt(r.ad_sales);
-        if (String(r.ad_units || '').trim() !== '') adUnits[k] = amt(r.ad_units);
+        const hasSales = String(r.ad_sales || '').trim() !== '';
+        if (hasSales) adSales[k] = amt(r.ad_sales);
+        // A month whose ad_units reads 0 while ad_sales is filled wasn't
+        // tracked yet — not a real zero.
+        const u = String(r.ad_units || '').trim();
+        if (u !== '' && !(amt(u) <= 0 && hasSales && amt(r.ad_sales) > 0)) adUnits[k] = amt(u);
       });
-      // Goals: row label "Sep-26" in col A; col Q (16) organic $, col R (17) organic units.
+      // ── Goals: row label "Sep-26" in col A ──
       const goals = {};
       parseCsvFull(goalsCsv).forEach(row => {
-        const lab = (row[0] || '').trim();
-        const mm = lab.match(/^([A-Za-z]{3})-(\d{2})$/);
+        const mm = (row[0] || '').trim().match(/^([A-Za-z]{3})-(\d{2})$/);
         if (!mm) return;
         const mi = MONTHS.indexOf(mm[1].charAt(0).toUpperCase() + mm[1].slice(1, 3).toLowerCase());
         if (mi < 0) return;
-        const g$ = String(row[16] || '').trim(), gU = String(row[17] || '').trim();
-        goals[ymKey(2000 + parseInt(mm[2], 10), mi + 1)] = { org$: g$ ? amt(g$) : null, orgU: gU ? amt(gU) : null };
+        const g$ = String(row[GOAL_COL_ORG_SALES] || '').trim(), gU = String(row[GOAL_COL_ORG_UNITS] || '').trim();
+        const n$ = amt(g$), nU = amt(gU);
+        goals[ymKey(2000 + parseInt(mm[2], 10), mi + 1)] = { org$: n$ > 0 ? n$ : null, orgU: nU > 0 ? nU : null };
       });
-      // Business Report: sessions + units ordered per month.
+      // ── Business Report: sessions + units ordered per month ──
       const biz = {};
       parseCsvToRows(bizCsv).forEach(r => {
         const y = parseInt(r.year, 10), m = parseInt(r.month, 10);
@@ -15822,36 +15927,47 @@ window.initBmKpis = function () {
         b.sessions += parseInt(String(r.sessions || '').replace(/,/g, ''), 10) || 0;
         b.units += parseInt(String(r.units_ordered || '').replace(/,/g, ''), 10) || 0;
       });
-      // Priority keywords = "Top 20 Keywords" (header row found by name).
-      const comp = parseCsvFull(compCsv);
-      const hIdx = comp.findIndex(r => r.some(c => (c || '').trim() === 'Top 20 Keywords'));
-      const priority = [];
-      if (hIdx >= 0) {
-        const col = comp[hIdx].findIndex(c => (c || '').trim() === 'Top 20 Keywords');
-        comp.slice(hIdx + 1).forEach(r => String(r[col] || '').split(/[\n\r,]/).forEach(k => {
-          k = k.trim().toLowerCase(); if (k && !priority.includes(k)) priority.push(k);
+      // ── Priority keywords: first 20 "Top 20 Keywords" per category tab ──
+      const priorityKws = [];
+      const kwSources = [];
+      compCsvs.forEach((csv, i) => {
+        const g = parseCsvFull(csv);
+        const hIdx = g.findIndex(r => r.some(c => (c || '').trim() === 'Top 20 Keywords'));
+        if (hIdx < 0) return;
+        const col = g[hIdx].findIndex(c => (c || '').trim() === 'Top 20 Keywords');
+        const list = [];
+        g.slice(hIdx + 1).forEach(r => String(r[col] || '').split(/[\n\r,]/).forEach(k => {
+          k = k.trim().toLowerCase(); if (k && !list.includes(k)) list.push(k);
         }));
-      }
-      const priorityKws = priority.slice(0, 20);
-      // Keyword Tracker: rank per keyword per snapshot date.
+        const top = list.slice(0, 20);
+        kwSources.push(`${compTabs[i][0]} (${top.length})`);
+        top.forEach(k => { if (!priorityKws.includes(k)) priorityKws.push(k); });
+      });
+      // ── Keyword Tracker: best organic rank per keyword per snapshot ──
       const rankAt = {}; // date -> {kw: rank|null}
       parseCsvToRows(kwCsv).forEach(r => {
         const d = (r.date || '').trim(), kw = (r.keyword || '').trim().toLowerCase();
         if (!d || !kw) return;
         const raw = String(r.organic_rank || '').trim();
         const n = raw && !raw.startsWith('>') ? parseInt(raw.replace(/[^\d]/g, ''), 10) : NaN;
-        (rankAt[d] = rankAt[d] || {})[kw] = n >= 1 ? n : null;
+        const day = rankAt[d] = rankAt[d] || {};
+        const val = n >= 1 ? n : null;
+        if (!(kw in day) || (val != null && (day[kw] == null || val < day[kw]))) day[kw] = val;
       });
       const kwDates = Object.keys(rankAt).sort();
-      // Products Cache: one snapshot per SKU per day (last row wins).
-      const pcBy = {}; // date -> sku -> row
+      // ── Products Cache: per date per ASIN (US rows only) ──
+      const pcBy = {}; // date -> asin -> {sellable, statuses[], issues}
       parseCsvToRows(pcCsv).forEach(r => {
-        const d = (r.date || '').trim(); const sku = (r.sku || '').trim().toUpperCase().replace(/-SF$/i, '');
-        if (!d || !sku) return; (pcBy[d] = pcBy[d] || {})[sku] = r;
+        const d = (r.date || '').trim(), asin = (r.asin || '').trim().toUpperCase(), sku = (r.sku || '').trim().toUpperCase();
+        if (!d || !asin || /-CA$/.test(sku) || /^C-/.test(sku)) return;
+        const e = (pcBy[d] = pcBy[d] || {})[asin] = (pcBy[d][asin] || { sellable: 0, statuses: [], issues: '' });
+        e.sellable += (parseInt(r.fulfillable_quantity, 10) || 0) + (parseInt(r.seller_fulfilled_quantity, 10) || 0);
+        if ((r.status || '').trim()) e.statuses.push((r.status || '').toUpperCase());
+        if (String(r.issues || '').trim()) e.issues += String(r.issues).trim();
       });
       const pcDates = Object.keys(pcBy).sort();
 
-      // Quarters: completed quarters overlapping tracker/snapshot data, + current QTD.
+      // ── Quarters: completed quarters overlapping tracker/snapshot data, + current QTD ──
       const now = new Date();
       const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const dataStart = [kwDates[0], pcDates[0]].filter(Boolean).sort()[0] || today;
@@ -15876,7 +15992,6 @@ window.initBmKpis = function () {
       // ── metric engine for one quarter ──
       function compute(q) {
         const dim = ym => new Date(parseInt(ym.slice(0, 4), 10), parseInt(ym.slice(5), 10), 0).getDate();
-        // months elapsed + share of the current month (QTD prorating)
         const monthsIn = q.months.map(ym => {
           if (!q.isCurrent) return { ym, frac: 1 };
           const cur = today.slice(0, 7);
@@ -15888,11 +16003,11 @@ window.initBmKpis = function () {
         const missingAd = monthsIn.filter(x => !(x.ym in adSales)).map(x => MONTHS[parseInt(x.ym.slice(5), 10) - 1]);
         const totalSales = sum(x => monthTotal[x.ym] || 0);
         const totalUnits = sum(x => monthUnits[x.ym] || 0);
-        const orgSales = missingAd.length ? null : totalSales - sum(x => adSales[x.ym] || 0);
-        const orgUnits = monthsIn.some(x => !(x.ym in adUnits)) ? null : totalUnits - sum(x => adUnits[x.ym] || 0);
-        const goalMissing = monthsIn.some(x => !goals[x.ym] || goals[x.ym].org$ == null);
+        const orgSales = missingAd.length || !monthsIn.length ? null : totalSales - sum(x => adSales[x.ym] || 0);
+        const orgUnits = !monthsIn.length || monthsIn.some(x => !(x.ym in adUnits)) ? null : totalUnits - sum(x => adUnits[x.ym] || 0);
+        const goalMissing = !monthsIn.length || monthsIn.some(x => !goals[x.ym] || goals[x.ym].org$ == null);
         const orgGoal = goalMissing ? null : sum(x => goals[x.ym].org$ * x.frac);
-        const unitGoalMissing = monthsIn.some(x => !goals[x.ym] || goals[x.ym].orgU == null);
+        const unitGoalMissing = !monthsIn.length || monthsIn.some(x => !goals[x.ym] || goals[x.ym].orgU == null);
         const orgUnitGoal = unitGoalMissing ? null : sum(x => goals[x.ym].orgU * x.frac);
         const bizMonths = monthsIn.filter(x => biz[x.ym]);
         const sessions = bizMonths.reduce((s, x) => s + biz[x.ym].sessions, 0);
@@ -15936,32 +16051,25 @@ window.initBmKpis = function () {
         const days = pcDates.filter(d => d >= q.start && d <= end);
         if (!days.length) return null;
         let skuDays = 0, inStock = 0;
-        const skus = products.map(p => p.sku);
-        days.forEach(d => skus.forEach(s => {
-          const r = pcBy[d][s]; if (!r) return;
+        const asins = products.map(p => p.asin);
+        days.forEach(d => asins.forEach(a => {
+          const r = pcBy[d][a]; if (!r) return;
           skuDays++;
-          const sellable = (parseInt(r.fulfillable_quantity, 10) || 0) + (parseInt(r.seller_fulfilled_quantity, 10) || 0);
-          if (sellable > 0) inStock++;
+          if (r.sellable > 0) inStock++;
         }));
         const last = days[days.length - 1];
         let healthy = 0;
-        skus.forEach(s => {
-          const r = pcBy[last][s]; if (!r) return;
-          const st = (r.status || '').toUpperCase();
-          if (st.includes('BUYABLE') && !String(r.issues || '').trim()) healthy++;
+        asins.forEach(a => {
+          const r = pcBy[last][a]; if (!r) return;
+          if (r.statuses.some(s => s.includes('BUYABLE')) && !r.issues) healthy++;
         });
         const startD = new Date(q.start + 'T00:00:00'), endD = new Date(end + 'T00:00:00');
         const calDays = Math.round((endD - startD) / 86400000) + 1;
         return { skuDays, inStock, inRate: skuDays ? (inStock / skuDays) * 100 : null, oosRate: skuDays ? ((skuDays - inStock) / skuDays) * 100 : null,
-                 days: days.length, calDays, healthy, expected: skus.length, lastDate: last };
+                 days: days.length, calDays, healthy, expected: asins.length, lastDate: last };
       }
 
       // ── Strategy sheet parser ──
-      // Roles found by their heading in col A; the next "BRAND PRIORITY" row is
-      // that section's header, and every column is located by header name
-      // (STATUS, DUE DATE, COMPLETED DATE, SCORED?, TIMING/GOAL DATE, …).
-      // SMART goals: the "SUCCESS LOOKS LIKE" header row, if METRIC/TARGET
-      // columns have been added next to it.
       const parseDate = v => {
         v = String(v || '').trim();
         if (!v) return null;
@@ -15997,15 +16105,12 @@ window.initBmKpis = function () {
             due: parseDate(get('DUE DATE')), done: parseDate(get('COMPLETED DATE')),
             scored: !(scoredRaw === 'N' || scoredRaw === 'NO' || scoredRaw === 'FALSE'), results: get('RESULTS') });
         }
-        // SMART goals block
         const sIdx = g.findIndex(r => r.some(c => norm(c) === 'SUCCESS LOOKS LIKE'));
         if (sIdx >= 0) {
           const h = {}; g[sIdx].forEach((c, j) => { const k = norm(c); if (k) h[k] = j; });
           if ('TARGET' in h || 'METRIC' in h) {
             for (let i = sIdx + 1; i < g.length; i++) {
               const r = g[i]; const name = String(r[0] || '').trim();
-              // parseCsvFull drops blank rows, so stop at the first role
-              // heading / section header instead of relying on a blank line.
               if (!name || ROLES[norm(name)] || norm(name) === 'BRAND PRIORITY') break;
               const get = k => (k in h) ? String(r[h[k]] || '').trim() : '';
               smart.push({ name, metric: get('METRIC'), baseline: get('BASELINE'), target: get('TARGET'), due: parseDate(get('DUE DATE')), status: get('STATUS'), result: get('RESULT') || get('RESULTS') });
@@ -16024,7 +16129,6 @@ window.initBmKpis = function () {
         const isComplete = x => /^complete/i.test(x.status) || !!x.done;
         const complete = live.filter(isComplete);
         const noDue = live.filter(x => !x.due);
-        // "Due" = due date has passed, or already completed (with a due date).
         const due = live.filter(x => x.due && (x.due < todayD || isComplete(x)));
         const onTime = due.filter(x => x.done && x.done <= x.due);
         const doneNoDate = due.filter(x => isComplete(x) && !x.done);
@@ -16070,16 +16174,14 @@ window.initBmKpis = function () {
         const goalWord = q.isCurrent ? 'goal to date' : 'goal';
         const adGap = c.missingAd.length ? `ad_sales blank for ${c.missingAd.join(', ')}` : '';
 
-        // 1) Organic
         const orgAtt = (c.orgSales != null && c.orgGoal) ? (c.orgSales / c.orgGoal) * 100 : null;
         const orgUAtt = (c.orgUnits != null && c.orgUnitGoal) ? (c.orgUnits / c.orgUnitGoal) * 100 : null;
         const orgGrowth = (c.orgSales != null && pc.orgSales) ? ((c.orgSales - pc.orgSales) / pc.orgSales) * 100 : null;
         const orgShare = (c.orgSales != null && c.totalSales) ? (c.orgSales / c.totalSales) * 100 : null;
-        // 2) Conversion — baseline = prior quarter's CVR
         const cvrDelta = (c.cvr != null && pc.cvr != null) ? c.cvr - pc.cvr : null;
-        const partialBiz = (cc, qq) => cc.bizMonths.length && cc.bizMonths.length < cc.monthsIn.length ? ` (${cc.bizMonths.map(k => MONTHS[parseInt(k.slice(5), 10) - 1]).join(', ')} only)` : '';
+        const partialBiz = (cc) => cc.bizMonths.length && cc.bizMonths.length < cc.monthsIn.length ? ` (${cc.bizMonths.map(k => MONTHS[parseInt(k.slice(5), 10) - 1]).join(', ')} only)` : '';
 
-        const cardsHtml = [
+        scoredEl.innerHTML = [
           card('Organic Sales Attainment', orgAtt != null ? pct(orgAtt, 0) : '—',
             orgAtt != null ? `${fmt$(c.orgSales)} of ${fmt$(c.orgGoal)} ${goalWord}` : esc(adGap || 'organic goal missing'), orgAtt == null),
           card('Conversion Performance', c.cvr != null ? pct(c.cvr, 2) : '—',
@@ -16092,22 +16194,21 @@ window.initBmKpis = function () {
             : card('On-Time Strategic Execution', '—', exBm ? `nothing due yet${exBm.noDue ? ` · ${exBm.noDue} BM rows need a DUE DATE` : ''}` : esc(noStrat), true),
           card('Risk / Retail Readiness', '—', needs('issue log with SLA dates'), true),
         ].join('');
-        scoredEl.innerHTML = cardsHtml;
 
         const v = (val, why) => val != null ? val : na(why);
         const orgNote = `Organic = total Amazon sales − ad-attributed sales (Stewardship Summary ad_sales). ${q.isCurrent ? 'Quarter to date through yesterday; goals prorated to the same point. ' : ''}Organic Share and Growth are diagnostic, not scored.`;
         const cats = [
           table('1. Organic Performance', true, [
             ['Organic Sales Attainment', v(orgAtt != null ? `<strong>${pct(orgAtt, 0)}</strong> · ${fmt$(c.orgSales)} / ${fmt$(c.orgGoal)}` : null, adGap || 'organic $ goal missing'), 'Organic Sales ÷ Organic Sales Goal (Goals tab, col Q) × 100', true],
-            ['Organic Unit Attainment', v(orgUAtt != null ? `${pct(orgUAtt, 0)} · ${Math.round(c.orgUnits).toLocaleString()} / ${Math.round(c.orgUnitGoal).toLocaleString()} units` : null, c.orgUnits == null ? 'ad_units blank for a month' : 'organic unit goal missing'), 'Organic Units ÷ Organic Unit Goal (col R) × 100'],
+            ['Organic Unit Attainment', v(orgUAtt != null ? `${pct(orgUAtt, 0)} · ${Math.round(c.orgUnits).toLocaleString()} / ${Math.round(c.orgUnitGoal).toLocaleString()} units` : null, c.orgUnits == null ? 'ad_units not tracked for a month in this quarter' : 'organic unit goal missing (Goals tab, col R)'), 'Organic Units ÷ Organic Unit Goal (col R) × 100'],
             ['Organic Sales Growth', v(orgGrowth != null ? `${orgGrowth >= 0 ? '+' : ''}${pct(orgGrowth)} vs ${esc(pq.label)}` : null, pc.orgSales == null ? `${pq.label} organic sales unavailable` : adGap), '(Current − prior quarter organic sales) ÷ prior quarter × 100'],
             ['Organic Share', v(orgShare != null ? pct(orgShare) : null, adGap), 'Organic Sales ÷ Total Sales × 100'],
           ], orgNote),
           table('2. Conversion', true, [
-            ['Unit Session % (CVR)', v(c.cvr != null ? `<strong>${pct(c.cvr, 2)}</strong> · ${c.bUnits.toLocaleString()} units / ${c.sessions.toLocaleString()} sessions${partialBiz(c, q)}` : null, 'no Business Report rows for this quarter'), 'Ordered Units ÷ Sessions × 100 (Business Report, raw units ordered)', true],
-            ['CVR vs. Baseline', v(cvrDelta != null ? `${cvrDelta >= 0 ? '+' : ''}${cvrDelta.toFixed(2)} pts (${esc(pq.label)}: ${pct(pc.cvr, 2)}${partialBiz(pc, pq)})` : null, 'no prior-quarter Business Report data'), 'Current CVR − prior quarter CVR'],
+            ['Unit Session % (CVR)', v(c.cvr != null ? `<strong>${pct(c.cvr, 2)}</strong> · ${c.bUnits.toLocaleString()} units / ${c.sessions.toLocaleString()} sessions${partialBiz(c)}` : null, 'no Business Report rows for this quarter'), 'Ordered Units ÷ Sessions × 100 (Business Report, raw units ordered)', true],
+            ['CVR vs. Baseline', v(cvrDelta != null ? `${cvrDelta >= 0 ? '+' : ''}${cvrDelta.toFixed(2)} pts (${esc(pq.label)}: ${pct(pc.cvr, 2)}${partialBiz(pc)})` : null, 'no prior-quarter Business Report data'), 'Current CVR − prior quarter CVR'],
             ['CVR Target Attainment', (!isNaN(cvrTarget) && c.cvr != null) ? `${pct((c.cvr / cvrTarget) * 100, 0)} · ${pct(c.cvr, 2)} vs ${cvrTarget}% target` : needs('Unit Session % row in the strategy sheet\'s SMART goals'), 'Current CVR ÷ Target CVR × 100'],
-          ], 'Brand-level CVR is the scored number; SKU CVR is diagnostic. MiGuard has one SKU, so the two are the same.'),
+          ], 'Brand-level CVR (all ASINs combined) is the scored number; SKU-level CVR is diagnostic.'),
           table('3. SEO / Discoverability', true, [
             ['Priority Keywords Improving', v(s && s.pctImproving != null ? `<strong>${pct(s.pctImproving, 0)}</strong> · ${s.improving} of ${s.tracked}` : null, 'no tracker data'), '# priority keywords with better organic rank than quarter start ÷ # tracked × 100', true],
             ['Page 1 Keywords (1–10)', v(s ? String(s.page1) : null, 'no tracker data'), '# priority keywords ranking 1–10 at latest snapshot'],
@@ -16115,7 +16216,7 @@ window.initBmKpis = function () {
             ['Page 1/2 Expansion (Net Top-20)', v(s ? `<strong>${s.netTop20 >= 0 ? '+' : ''}${s.netTop20}</strong> (${s.top20Start} → ${s.top20})` : null, 'no tracker data'), 'Top-20 count now − Top-20 count at quarter start', true],
             ['Average Priority Keyword Rank', v(s && s.avgRank != null ? `#${Math.round(s.avgRank)} (of ${s.rankedCount} ranked)` : null, 'no ranked keywords'), 'Sum of organic ranks ÷ # ranked priority keywords (unranked excluded)'],
             ['Keyword Goal Attainment', needs('designated keyword objectives'), '# designated keyword objectives achieved ÷ # designated × 100'],
-          ], s ? `Priority list = the ${priorityKws.length} "Top 20 Keywords" on the Competitor Research sheet; ${s.tracked} are in the Keyword Tracker. Quarter start = ${esc(s.boqDate)} snapshot, latest = ${esc(s.eoqDate)}.` : ''),
+          ], s ? `Priority list = ${priorityKws.length} unique "Top 20 Keywords" across the Competitor Research category tabs (${esc(kwSources.join(', '))}); ${s.tracked} are in the Keyword Tracker. A keyword tracked on several ASINs uses its best rank. Quarter start = ${esc(s.boqDate)} snapshot, latest = ${esc(s.eoqDate)}.` : ''),
           table('4. Strategic Execution', true, [
             ['Initiative Completion', exAll ? (exVal(exAll, 'completion') || na('no initiatives listed')) : na(noStrat), 'Completed initiatives ÷ planned initiatives × 100 (all 3 roles, SCORED? ≠ N, Blocked excluded)'],
             ['On-Time Completion', exAll ? exVal(exAll, 'ontime') : na(noStrat), 'Initiatives with COMPLETED DATE ≤ DUE DATE ÷ initiatives due × 100 (all roles)'],
@@ -16128,9 +16229,8 @@ window.initBmKpis = function () {
             ['Listing Health', v(rt ? `${pct((rt.healthy / Math.max(1, rt.expected)) * 100, 0)} · ${rt.healthy} of ${rt.expected} (as of ${esc(rt.lastDate)})` : null, 'no Products Cache snapshots'), 'Listings BUYABLE with no issues ÷ expected active listings × 100'],
             ['Issue Response SLA', needs('issue log (date found, action, stakeholders notified)'), 'Issues addressed within SLA ÷ actionable issues × 100', true],
             ['Promo Readiness', needs('planned promo SKUs'), 'Promo-eligible/prepared SKUs ÷ planned promo SKUs × 100'],
-          ], rt ? `In-stock / OOS are business health, not scored against the BM. ${rt.days} daily snapshots in this ${q.isCurrent ? 'quarter so far' : 'quarter'} (${rt.calDays} calendar days).` : ''),
+          ], rt ? `In-stock / OOS are business health, not scored against the BM. ${products.length} LIVE catalog ASINs (US Amazon); ${rt.days} daily snapshots in this ${q.isCurrent ? 'quarter so far' : 'quarter'} (${rt.calDays} calendar days).` : ''),
         ];
-        // Deliverables from the strategy sheet
         if (strat && strat.items.length) {
           const stCell = x => {
             const st = x.status || '—';
@@ -16145,7 +16245,6 @@ window.initBmKpis = function () {
             ${strat.items.map(x => `<tr style="${x.scored ? '' : 'opacity:.6;'}"><td style="white-space:nowrap;">${esc(x.role)}</td><td>${esc(x.priority)}${x.scored ? '' : ' <span style="color:var(--muted);font-size:10px;">(not scored)</span>'}</td><td style="font-size:11.5px;color:var(--muted);max-width:420px;">${esc(x.task)}</td><td style="white-space:nowrap;">${esc(x.timing)}</td><td style="white-space:nowrap;">${fmtD(x.due) || '—'}</td><td style="white-space:nowrap;">${fmtD(x.done) || '—'}</td><td>${stCell(x)}</td><td style="white-space:nowrap;">${ot(x)}</td></tr>`).join('')}
             </tbody></table></div></div>`);
         }
-        // SEO keyword detail
         if (s && s.rows.length) {
           const rk = v2 => v2 == null ? '<span style="color:var(--muted);">Not ranking</span>' : '#' + v2;
           const d = s.dist;
@@ -16158,14 +16257,24 @@ window.initBmKpis = function () {
             </tbody></table></div></div>`);
         }
         catsEl.innerHTML = cats.join('');
+
+        // SMART goals card — lists the quarter's goals once the METRIC /
+        // TARGET columns exist next to "Success Looks Like".
+        if (smartEl) {
+          const title = '<div class="card-title">Brand-Specific SMART KPIs <span style="font-weight:400;color:var(--muted);">(2–3 per quarter)</span></div>';
+          smartEl.innerHTML = (strat && strat.smart.length)
+            ? title + `<div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Goal</th><th>Metric</th><th>Baseline</th><th>Target</th><th>Due</th><th>Status</th><th>Result</th></tr></thead><tbody>
+                ${strat.smart.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.metric) || '—'}</td><td>${esc(x.baseline) || '—'}</td><td>${esc(x.target) || '—'}</td><td>${fmtD(x.due) || '—'}</td><td>${esc(x.status) || '—'}</td><td>${esc(x.result) || '—'}</td></tr>`).join('')}
+              </tbody></table></div>`
+            : title + needs('the quarter\'s 2–3 SMART goals: add METRIC / BASELINE / TARGET / DUE DATE / STATUS / RESULT columns next to "Success Looks Like" on the strategy sheet');
+        }
       }
       window._bmkSelectQuarter = render;
-      // default: most recent COMPLETED quarter if there is one, else QTD
       // Default: the current quarter when it has a strategy sheet (execution is
       // tracked live), otherwise the most recent completed quarter.
       const curKey = `${curQ.y}-Q${curQ.qi + 1}`;
       render(strategies[curKey] ? quarters.length - 1 : (quarters.length > 1 ? quarters.length - 2 : quarters.length - 1));
-      console.log('[BMKPIs][qa] quarters:', quarters.map(q => q.label).join(', '), '| strategy rows:', Object.keys(strategies).map(k => k + '=' + (strategies[k] ? strategies[k].items.length + ' items/' + strategies[k].smart.length + ' smart' : 'unreadable')).join(', '), '| priority kws:', priorityKws.length, '| kw dates:', kwDates[0], '→', kwDates[kwDates.length - 1], '| pc dates:', pcDates[0], '→', pcDates[pcDates.length - 1]);
+      console.log('[BMKPIs][qa] quarters:', quarters.map(q => q.label).join(', '), '| roster ASINs:', products.length, '| strategy rows:', Object.keys(strategies).map(k => k + '=' + (strategies[k] ? strategies[k].items.length + ' items/' + strategies[k].smart.length + ' smart' : 'unreadable')).join(', '), '| priority kws:', priorityKws.length, '| kw dates:', kwDates[0], '→', kwDates[kwDates.length - 1], '| pc dates:', pcDates[0], '→', pcDates[pcDates.length - 1]);
     } catch (err) {
       console.error('[BMKPIs]', err);
       window._bmkPromise = null;
@@ -21900,6 +22009,29 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
     return { rate: c / byOrder.size, orders: byOrder.size, cancelled: c };
   }
 
+  // The Medaltus Hub's cancel rate (computeCancelRateFromRows), so the
+  // Cancellation Rate card, the KPI projections and the Goal Tracker all use
+  // ONE rate (2026-12-10): orders in the cache, Vine excluded, leaving out
+  // the current calendar month and the cache's earliest month (both partial).
+  function ovHubCancelRate(rows) {
+    const nowCR = new Date();
+    const currentKey = `${nowCR.getFullYear()}-${nowCR.getMonth() + 1}`;
+    const orders = {};
+    rows.forEach(r => {
+      const oid = (r.order_id || '').trim(); if (!oid) return;
+      const d = normalizeDate(r.date); if (!d) return;
+      const [y, m] = d.split('-').map(Number);
+      const o = orders[oid] || (orders[oid] = { cancelled: false, vine: false, key: `${y}-${m}` });
+      if ((r.status || '').trim().toLowerCase() === 'cancelled') o.cancelled = true;
+      if ((r.promotion_ids || '').toLowerCase().includes('vine')) o.vine = true;
+    });
+    const keys = [...new Set(Object.values(orders).map(o => o.key))].sort();
+    if (!keys.length) return null;
+    let total = 0, cancelled = 0;
+    Object.values(orders).forEach(o => { if (o.vine || o.key === currentKey || o.key === keys[0]) return; total++; if (o.cancelled) cancelled++; });
+    return total > 0 ? { rate: cancelled / total, orders: total, cancelled } : null;
+  }
+
   function setKpiLiveLabel(cardId, text) {
     const lbl = document.querySelector('#' + cardId + ' .kpi-label');
     if (lbl) lbl.innerHTML = `${text} &bull; <span class="kpi-live-tag"><span class="gt-live-dot"></span>LIVE</span>`;
@@ -22052,6 +22184,13 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
     const ovMomSuffixReal = cfg.isPartial ? ' vs MTD last month' : ' vs prior month';
     const heroRevLblEl = document.getElementById('ov-hero-revenue-lbl');
     if (heroRevLblEl) heroRevLblEl.textContent = cfg.isPartial ? 'Month-to-Date Revenue' : 'Last Month\u2019s Revenue';
+    // Card titles that move with the period (Skinuva layout, 2026-12-10).
+    const donutTitleEl = document.getElementById('ov-donut-title');
+    if (donutTitleEl) donutTitleEl.textContent = `Revenue by Channel \u2014 ${monthNames[cfg.month - 1]} ${cfg.year}${cfg.isPartial ? ' MTD' : ''}`;
+    const channelBreakSuffixEl = document.getElementById('ov-channelbreak-title-suffix');
+    if (channelBreakSuffixEl) channelBreakSuffixEl.textContent = `(Amazon, ${cfg.label})`;
+    const topProductsSuffixEl = document.getElementById('ov-topproducts-title-suffix');
+    if (topProductsSuffixEl) topProductsSuffixEl.textContent = `(by Units, Amazon, ${cfg.label})`;
 
     try {
       // Added 2026-08-03 per Jaclyn: net MTD revenue/units against actual
@@ -22124,16 +22263,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
       // whichever period is currently toggled (MTD or Last Full Month),
       // same as the rest of this page.
       const adSummaryRows = parseCsvToRows(adSummaryCsv);
-      const ovAmzAd = pbFindAdRow(adSummaryRows, cfg.year, cfg.month) || {};
-      const ovNumOr0 = v => parseFloat(String(v || '0').replace(/[$,]/g, '')) || 0;
-      renderAdTypeBreakdown({
-        canvasId: 'ov-adtype-chart', chartVarKey: '_ovAdTypeChart',
-        salesCanvasId: 'ov-adtype-sales-chart', salesChartVarKey: '_ovAdTypeSalesChart',
-        tbodyId: 'ov-adtype-tbody', noteId: 'ov-adtype-note',
-        spSpend: ovNumOr0(ovAmzAd.sp_spend), spSales: ovNumOr0(ovAmzAd.sp_sales), spAcos: ovNumOr0(ovAmzAd.sp_acos), spCampaigns: parseInt(ovAmzAd.sp_campaigns_running, 10) || 0,
-        sbSpend: ovNumOr0(ovAmzAd.sb_spend), sbSales: ovNumOr0(ovAmzAd.sb_sales), sbAcos: ovNumOr0(ovAmzAd.sb_acos), sbCampaigns: parseInt(ovAmzAd.sb_campaigns_running, 10) || 0,
-        sdSpend: ovNumOr0(ovAmzAd.sd_spend), sdSales: ovNumOr0(ovAmzAd.sd_sales), sdAcos: ovNumOr0(ovAmzAd.sd_acos), sdCampaigns: parseInt(ovAmzAd.sd_campaigns_running, 10) || 0,
-      });
+      // (Rendered further down by the Skinuva "Ad Spend by Type" card code.)
 
       const amzRows = isCsv(amzCsv) ? parseCsv(amzCsv).filter(isMiGuardRow) : [];
       // MiGuard is Amazon-only — never populate from the shared/unfiltered
@@ -22451,16 +22581,16 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
       setKpiPlain('ov-kpi-pending', pendingOrderIds.size.toLocaleString(), cfg.isPartial ? 'Current month' : 'Last month');
 
       // Cancellation Rate (2026-11-02 per Jaclyn). Big number = the
-      // historical rate every projection on this page is discounted by
-      // (all other months pooled, same as the Goal Tracker). Line under it =
-      // the selected month's own rate so far.
-      const ovCrHist = ovCancelRate(amzRows, cfg.year, cfg.month, false);
+      // historical rate every projection on this page is discounted by —
+      // the Medaltus Hub's rate since 2026-12-10 (see ovHubCancelRate), same
+      // as the Goal Tracker. Line under it = the selected month's own rate.
+      const ovCrHist = ovHubCancelRate(amzRows);
       const ovCrMonth = ovCancelRate(amzRows, cfg.year, cfg.month, true);
       const ovCrPct = v => (v * 100).toFixed(1) + '%';
       setKpiPlain('ov-kpi-cancel', ovCrHist ? ovCrPct(ovCrHist.rate) : '\u2014',
         `${monthNames[cfg.month - 1]}${cfg.isPartial ? ' so far' : ''}: ${ovCrMonth ? ovCrPct(ovCrMonth.rate) + ` (${ovCrMonth.cancelled} of ${ovCrMonth.orders})` : '\u2014'}`);
       const ovCrCard = document.getElementById('ov-kpi-cancel');
-      if (ovCrCard) ovCrCard.title = ovCrHist ? `Historical: ${ovCrHist.cancelled} of ${ovCrHist.orders} orders cancelled across all other months — used to discount the projections` : 'No cancellation history yet';
+      if (ovCrCard) ovCrCard.title = ovCrHist ? `Historical: ${ovCrHist.cancelled} of ${ovCrHist.orders} orders cancelled (current month and the cache's first month left out, same as the Medaltus Hub) — used to discount the projections and the Goal Tracker` : 'No cancellation history yet';
 
       const heroRevEl = document.getElementById('ov-hero-revenue');
       if (heroRevEl) heroRevEl.textContent = mtd.revenue >= 1000 ? '$' + (mtd.revenue / 1000).toFixed(1) + 'K' : '$' + mtd.revenue.toFixed(0);
@@ -22500,6 +22630,12 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
       ).length;
       const heroSkuEl = document.getElementById('ov-hero-skus');
       if (heroSkuEl && activeSkuCount > 0) heroSkuEl.textContent = String(activeSkuCount);
+
+      // Channels (hero stat) — Skinuva's rule: channels with net units > 0
+      // this period. MiGuard sells on Amazon only, so this is 1 or 0.
+      const activeChannelCount = [amzUnitsByAsin].map(m => Object.values(m).reduce((s2, v) => s2 + v, 0)).filter(t => t > 0).length;
+      const heroChannelsEl = document.getElementById('ov-hero-channels');
+      if (heroChannelsEl) heroChannelsEl.textContent = String(activeChannelCount);
 
       // Ads vs Organic — Amazon + Website + Walmart (Walmart added
       // 2026-08-06 per Jaclyn). Amazon's and Walmart's ad sheets are
@@ -22581,403 +22717,422 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
       const organicUnitsPrev = Math.max(0, prev.units - totalAdUnitsPrev);
       setKpi('ov-kpi-organic-orders', organicUnits.toLocaleString(), pctChange(organicUnits, organicUnitsPrev), ovMomSuffix);
 
-      // ADDED 2026-09-04 per Jaclyn — Conv% for Top Selling Products,
-      // same styling as the PPC page's Product Performance table
-      // (rank-pill, green >=15%, amber otherwise). Honest scope note:
-      // this is Amazon-only (units ÷ sessions), NOT blended across all
-      // 3 channels — Business Report has no Website/Walmart sessions
-      // equivalent, so mixing all-channel units into this rate would
-      // silently inflate it against a denominator that only covers part
-      // of the numerator. Column header says "(Amazon)" for the same
-      // reason, rather than presenting it as a whole-business rate.
-      //
-      // FIXED 2026-09-16 per Jaclyn — this used to compute conv% from our
-      // OWN units figure (amazonUnits, i.e. amzUnitsByAsin — which has
-      // cancelled/pending orders excluded via isValidAmazonRow AND returns
-      // subtracted via netByAsin further up this function), divided by
-      // sessions. That's a legitimate "net units sold" figure for the
-      // Units column itself, but it made this specific Conv% answer a
-      // different question than intended — "what fraction of sessions
-      // resulted in an order that's still valid today" rather than "what
-      // fraction of sessions converted to a purchase at all." That's also
-      // exactly why this number disagreed with the PPC page's own Product
-      // Performance table, which reads conversion_rate straight from the
-      // Business Report — Amazon's own reported rate, unaffected by any
-      // cancellation/return processing on our end. Per Jaclyn: conversion
-      // rate should reflect the raw session-to-purchase rate, not net of
-      // what happened to the order afterward — so this now reads that
-      // same Business Report field directly instead of deriving its own,
-      // matching the PPC page's number exactly. The Units column itself
-      // is untouched — still net of cancellations/returns, which is the
-      // right question for "how many units did we actually sell."
-      const sessionsByAsinCurr = {};
-      const convRateByAsinCurr = {};
-      bizRows.forEach(r => {
-        if (parseInt(r.year, 10) === cfg.year && parseInt(r.month, 10) === cfg.month) {
-          const asin = (r.asin || '').trim().toUpperCase();
-          if (asin) {
-            sessionsByAsinCurr[asin] = (sessionsByAsinCurr[asin] || 0) + (parseInt(r.sessions, 10) || 0);
-            // One row per ASIN per month in this sheet, so a direct
-            // assignment (not an accumulation) is correct here.
-            const rate = parseFloat(r.conversion_rate);
-            if (!isNaN(rate)) convRateByAsinCurr[asin] = rate;
-          }
-        }
+      // ── Top Selling Products — Skinuva's table (2026-12-10), Amazon only ──
+      //   Units  = Amazon units this period, net of returns (same as the KPI
+      //            cards). MOM% = same days of last month (net). YOY% = same
+      //            days last year, gross units (Orders_HISTORICAL).
+      //   Sessions / Conv Rate = Daily Business Report (miguard tab): DATE,
+      //            ASIN, SESSIONS, UNITS_ORDERED; conversion = units ÷ sessions.
+      //            Amazon reports with a 24–48h delay, so the session window
+      //            ends on the newest reported day and the MOM / YOY windows
+      //            are cut to the same number of days.
+      //   Conv pill: green at or above the brand's overall rate for the same
+      //            window, red below.
+      const tpShiftYear = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const yy = y + n; const last = new Date(yy, m, 0).getDate(); return `${yy}-${String(m).padStart(2, '0')}-${String(Math.min(d, last)).padStart(2, '0')}`; };
+      const tpAddDays = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+      const tpDaysIncl = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 86400000) + 1;
+      const lyStartStr = tpShiftYear(mtdStartStr, -1), lyEndStr = tpShiftYear(mtdEndStr, -1);
+
+      let tpHistRows = [], tpBrRows = [];
+      try {
+        const DAILY_BR_FILE = '1QLjUvYg-JR6jQmdFlykypkNarqsZvTCOgA3bFagDlVg', DAILY_BR_GID = '512457694'; // "Newderm - Daily Business Reports" → miguard tab
+        const histCfgTp = window.SHEET_CFG.SHEET_ORDERS_HISTORICAL || {};
+        const [histCsvTp, brCsvTp] = await Promise.all([
+          fetch(sheetCsvUrl(histCfgTp.fileId || '', histCfgTp.gid || '') + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : '').catch(() => ''),
+          fetch(sheetCsvUrl(DAILY_BR_FILE, DAILY_BR_GID) + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : '').catch(() => ''),
+        ]);
+        tpHistRows = isCsv(histCsvTp) ? parseCsv(histCsvTp).filter(isMiGuardRow) : [];
+        tpBrRows = isCsv(brCsvTp) ? parseCsv(brCsvTp) : [];
+      } catch (e) { console.warn('[MiGuard][overview][top-products] history / business report fetch failed:', e.message); }
+
+      const amzLyUnitsByAsin = unitsByAsin(aggregateRange(tpHistRows, lyStartStr, lyEndStr, isValidAmazonRow).filteredRows, skuToAsinMap);
+      const amzGrossByAsin = unitsByAsin(amzMtd.filteredRows, skuToAsinMap);
+      const histHasLy = tpHistRows.some(r => { const d = normalizeDate(r.date); return d && d <= lyEndStr; });
+
+      const brByDate = {};
+      let brLatest = '';
+      tpBrRows.forEach(r => {
+        const d = normalizeDate(r.DATE || r.date), asin = (r.ASIN || r.asin || '').trim().toUpperCase();
+        if (!d || !asin) return;
+        const o = ((brByDate[d] = brByDate[d] || {})[asin] = brByDate[d][asin] || { s: 0, u: 0 });
+        o.s += parseFloat(String(r.SESSIONS || r.sessions || '0').replace(/[^0-9.-]/g, '')) || 0;
+        o.u += parseFloat(String(r.UNITS_ORDERED || r.units_ordered || '0').replace(/[^0-9.-]/g, '')) || 0;
+        if (d > brLatest) brLatest = d;
       });
-      function convCell(amazonUnits, asin) {
-        const sessions = sessionsByAsinCurr[asin] || 0;
-        if (!sessions || !(asin in convRateByAsinCurr)) return '<span class="tp-dash">—</span>';
-        const conv = convRateByAsinCurr[asin];
-        const convClass = conv >= 15 ? 'rank-top' : (conv > 0 ? 'rank-low' : 'rank-none');
-        return `<span class="rank-pill ${convClass}">${conv.toFixed(2)}%</span>`;
+      const brDates = Object.keys(brByDate);
+      const sessCurEnd = brLatest && brLatest < mtdEndStr ? brLatest : mtdEndStr;
+      const sessDays = sessCurEnd >= mtdStartStr ? tpDaysIncl(mtdStartStr, sessCurEnd) : 0;
+      const truncated = sessCurEnd < mtdEndStr;
+      const sessPrevEnd = truncated ? tpAddDays(prevStartStr, sessDays - 1) : prevEndStr;
+      const sessLyEnd = tpShiftYear(sessCurEnd, -1);
+      function brWindow(start, end) {
+        const by = {}; let s2 = 0, u = 0, days = 0;
+        brDates.forEach(d => {
+          if (d < start || d > end) return;
+          days++;
+          Object.entries(brByDate[d]).forEach(([a, o]) => { const e = (by[a] = by[a] || { s: 0, u: 0 }); e.s += o.s; e.u += o.u; s2 += o.s; u += o.u; });
+        });
+        return { by, s: s2, u, days, expected: tpDaysIncl(start, end) };
       }
+      const brCur  = sessDays > 0 ? brWindow(mtdStartStr, sessCurEnd) : { by: {}, s: 0, u: 0, days: 0, expected: 0 };
+      const brPrev = sessDays > 0 ? brWindow(prevStartStr, sessPrevEnd) : { by: {}, s: 0, u: 0, days: 0, expected: 0 };
+      const brLy   = sessDays > 0 ? brWindow(lyStartStr, sessLyEnd) : { by: {}, s: 0, u: 0, days: 0, expected: 0 };
+      const prevComplete = brPrev.days > 0 && brPrev.days === brPrev.expected;
+      const lyComplete = brLy.days > 0 && brLy.days === brLy.expected;
+      const brandConv = brCur.s > 0 ? brCur.u / brCur.s * 100 : null;
 
-      function momBadge(curr, prevVal) {
-        if (!prevVal) return '';
-        const p = Math.round(((curr - prevVal) / prevVal) * 100);
-        if (p > 0) return `<span class="tp-mom-up">▲ ${p}%</span>`;
-        if (p < 0) return `<span class="tp-mom-dn">▼ ${Math.abs(p)}%</span>`;
-        return `<span class="tp-mom-flat">—</span>`;
-      }
-      function unitCell(curr, prevVal) {
-        if (!curr) return '<span class="tp-dash">—</span>';
-        return `<span class="tp-units">${curr.toLocaleString()}</span>${momBadge(curr, prevVal)}`;
-      }
+      const pctOf = (cur, base) => (base == null || !base || cur == null) ? null : Math.round((cur - base) / base * 100);
+      const chg = p => p == null ? '<span class="ovtp-flat">—</span>'
+        : p > 0 ? `<span class="ovtp-up">▲+${p}%</span>` : p < 0 ? `<span class="ovtp-dn">▼${p}%</span>` : '<span class="ovtp-flat">0%</span>';
+      const fmtN = v => Math.round(v).toLocaleString();
 
-      // MiGuard is Amazon-only — webUnitsByAsin/wmtUnitsByAsin are always
-      // empty (see webRows/wmtRows above), so total collapses to Amazon's
-      // own units. Table simplified to match (no Website/Walmart columns).
       const productRows = Array.from(allAsins).map(asin => {
         const a = amzUnitsByAsin[asin] || 0;
         const aPrev = amzPrevUnitsByAsin[asin] || 0;
-        const adUnits = Math.min(adUnitsByAsin[asin] || 0, a);
-        const orgUnits = a - adUnits;
-        return { asin, name: asinNameMap[asin] || asin, amazon: a, amazonPrev: aPrev, adUnits, orgUnits };
-      }).sort((x, y) => y.amazon - x.amazon).slice(0, 15);
+        const aGross = amzGrossByAsin[asin] || 0, aLy = amzLyUnitsByAsin[asin] || 0;
+        const sc = brCur.by[asin], sp = brPrev.by[asin], sl = brLy.by[asin];
+        const conv = o => (o && o.s > 0) ? o.u / o.s * 100 : null;
+        return {
+          asin, name: asinNameMap[asin] || asin, total: a,
+          momTotal: pctOf(a, aPrev),
+          yoyTotal: histHasLy ? pctOf(aGross, aLy) : null,
+          sessions: sc ? sc.s : null,
+          sessMom: prevComplete && sc && sp ? pctOf(sc.s, sp.s) : null,
+          sessYoy: lyComplete && sc && sl ? pctOf(sc.s, sl.s) : null,
+          conv: conv(sc),
+          convMom: prevComplete ? pctOf(conv(sc), conv(sp)) : null,
+          convYoy: lyComplete ? pctOf(conv(sc), conv(sl)) : null,
+        };
+      }).filter(r => r.total > 0).sort((x, y) => y.total - x.total).slice(0, 15);
+
+      const tpNoteEl = document.getElementById('ov-topproducts-note');
+      if (tpNoteEl) {
+        const md = iso => { const [y, mo, d] = iso.split('-').map(Number); return `${monthNames[mo - 1]} ${d}`; };
+        tpNoteEl.textContent = 'MOM% and YOY% compare the same days of last month / last year (YOY on gross units).'
+          + (sessDays > 0 ? ` Sessions & conversion: Amazon US, ${md(mtdStartStr)}–${md(sessCurEnd)}${truncated ? ' (Amazon reports with a 24–48 hour delay; comparisons use the same number of days)' : ''}.` : ' Sessions & conversion: no Business Report data for this period yet.');
+      }
 
       const tbody = document.getElementById('ov-products-tbody');
       if (tbody) {
         if (!productRows.length) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">No sales yet this month.</td></tr>';
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted);">No sales ${cfg.isPartial ? 'yet this month' : 'this period'}.</td></tr>`;
         } else {
-          tbody.innerHTML = productRows.map((r, i) => `
-            <tr>
-              <td style="padding:7px 10px;">${i + 1}.</td>
-              <td style="padding:7px 10px;">${r.name}</td>
-              <td style="padding:7px 10px;"><div class="tp-cell">${unitCell(r.amazon, r.amazonPrev)}</div></td>
-              <td style="padding:7px 10px;">${r.adUnits > 0 ? `<span class="tp-units">${r.adUnits.toLocaleString()}</span>` : '<span class="tp-dash">—</span>'}</td>
-              <td style="padding:7px 10px;">${r.orgUnits > 0 ? `<span class="tp-units">${r.orgUnits.toLocaleString()}</span>` : '<span class="tp-dash">—</span>'}</td>
-              <td style="padding:7px 10px;">${convCell(r.amazon, r.asin)}</td>
-            </tr>`).join('');
+          tbody.innerHTML = productRows.map((r, i) => {
+            const pill = r.conv == null ? '<span class="ovtp-pill none">—</span>'
+              : `<span class="ovtp-pill ${brandConv != null && r.conv >= brandConv ? 'good' : 'bad'}">${r.conv.toFixed(2)}%</span>`;
+            return `<tr>
+              <td>${i + 1}</td>
+              <td class="ovtp-name">${r.name}</td>
+              <td><div class="ovtp-big">${fmtN(r.total)}</div></td>
+              <td>${chg(r.momTotal)}</td>
+              <td>${chg(r.yoyTotal)}</td>
+              <td class="ovtp-div"><div class="ovtp-big">${r.sessions == null ? '—' : fmtN(r.sessions)}</div><div class="ovtp-sub"><b>MOM</b> ${chg(r.sessMom)} &nbsp;<b>YOY</b> ${chg(r.sessYoy)}</div></td>
+              <td>${pill}<div class="ovtp-sub"><b>MOM</b> ${chg(r.convMom)} &nbsp;<b>YOY</b> ${chg(r.convYoy)}</div></td>
+            </tr>`;
+          }).join('');
         }
       }
-
+      console.log('[MiGuard][overview][top-products] sessions window', mtdStartStr, '→', sessCurEnd, '| prev →', sessPrevEnd, prevComplete ? '(complete)' : '(incomplete)', '| LY →', sessLyEnd, lyComplete ? '(complete)' : '(incomplete)', '| brand conv', brandConv && brandConv.toFixed(2) + '%', '| hist LY rows?', histHasLy);
 
       // ═══════════════════════════════════════════════════════════════
-      // GOALS TRACKER — added 2026-09-04 per Jaclyn (évolis original);
-      // repointed to MiGuard's own goals tab 2026-09-11. v1/mockup, framed
-      // explicitly as a first pass to react to, not a finished feature.
-      //
-      // MiGuard-specific column layout, confirmed directly by Jaclyn on its
-      // own tab (gid=332019976, same "1trsHDgVSLprsOOjOuFWGZRDqVOV-eII3"
-      // workbook évolis's tracker also lives on) — this is NOT the O/T/AD
-      // layout évolis's own tab uses (see below); don't assume either
-      // brand's column positions apply to a third brand's own tab without
-      // checking directly, per the standing "column gotcha" lesson:
-      //  - Total Sales Goal:   column N  (index 13)
-      //  - Organic Sales Goal: column Q  (index 16)
-      //  - Ad Sales Goal:      column X  (index 23)
-      //
-      // Original évolis-tab findings (still apply to goalsRowWeb below,
-      // which is currently DEAD CODE for MiGuard — no Website channel, no
-      // web goals card in the HTML — left in place only because it's
-      // inert/null-checked, not because it's been re-verified for MiGuard):
-      //  - Column A is "MMM-YY" text (e.g. "Sep-26"), one row per MONTH,
-      //    not per day — this whole tracker reads ONE row per period,
-      //    not a range to sum.
-      //  - On évolis's own tab, column O ("Dollar Sales Goal") and AD
-      //    ("Ads Sales Goal") are confirmed real, consistently-used columns.
-      //  - On évolis's own tab, column T is NOT what it looks like from the
-      //    main header row (blank there) — for most of this sheet's history
-      //    it was a free-text Notes column; only starting around Jun-26 did
-      //    someone repurpose it to hold real "Organic Goal" dollar values.
-      //  - Website's own AD column is confirmed BLANK for the last 3
-      //    months (Jul/Aug/Sep-26) — no separate Ads goal is currently
-      //    set for Website, Overall and Organic are identical. Handled
-      //    below by showing "No goal set" rather than a fake 0%.
-      //  - "Count all pending orders since this is live data" — the
-      //    rest of this page's Amazon aggregation (isValidAmazonRow)
-      //    excludes pending status. This tracker uses a separate
-      //    validity function that keeps pending, still excludes
-      //    cancelled and Vine. Walmart's and Website's EXISTING validity
-      //    functions already don't exclude pending at all — confirmed
-      //    by reading them directly rather than assuming — so no new
-      //    variant was needed for those two.
+      // GOAL TRACKER (Amazon) — rebuilt 2026-12-10 per Jaclyn.
+      // Styling: Skinuva's Goal Tracker card (gtBuildGoalGaugeHtml below is
+      // Skinuva's buildGoalGaugeHtml). Logic + math: copied EXACTLY from the
+      // Medaltus Hub's Goal Tracker, MiGuard card — BRAND_GOAL_CONFIG
+      // 'r-miguard' + loadBrandActual / fetchLiveGoal / metricBlock. Same
+      // sheets as the Hub, read directly (not via SHEET_CFG) so the two can't
+      // drift: Amazon Orders cache gid 1608462008, Advertising Cache gid
+      // 1828047583, Goals tab gid 332019976 (Total = N, Organic = Q, Ads = X).
+      // Hub rules, in short:
+      //  • Total = Amazon order revenue this month (item_price summed per
+      //    order; cancelled + Vine out, pending kept; no returns netting).
+      //  • Ads = Advertising Cache "sales" for the month (null if no row yet →
+      //    Ad + Organic "Not available yet"). Organic = max(0, Total − Ads).
+      //  • Month to Date: ring fill, LIVE and projection use
+      //    actual × (1 − cancel rate) for Total + Organic; projection =
+      //    actual ÷ days so far × days in month × (1 − cancel rate). Cancel
+      //    rate = all cached orders, excluding Vine, the current month and
+      //    the cache's earliest month. Ad Sales is never adjusted.
+      //  • Last Month: while orders are still pending, Total drops by
+      //    pending value × cancel rate ("N pending · adj. X%"); once none are
+      //    pending the month shows the plain actual ("closed · no pending").
+      //  • Goal row missing / unreadable → the Hub's snapshot goal.
+      // Change the Hub and this together.
       try {
-        function goalsIsValidAmazonRow(r) {
-          const status = (r.status || '').toLowerCase().trim();
-          if (status === 'cancelled') return false; // pending IS kept, deliberately
-          if ((r.promotion_ids || '').toLowerCase().includes('vine')) return false;
-          return true;
-        }
-        // Historical cancellation rate — per Jaclyn: the MTD projection was
-        // running off "actual" revenue that includes still-pending orders,
-        // with nothing accounting for the fact that some real, historical
-        // share of them won't ship. This pulls MiGuard's own real monthly
-        // cancellation rate straight from the Orders sheet (same amzRows
-        // this function already has fetched) and uses it to discount the
-        // projection — NOT the ring's fill, which still shows real actual
-        // progress unchanged.
-        //
-        // Same order population "actual" is built from (goalsIsValidAmazonRow's
-        // Vine exclusion applied here too, so the rate reflects the same set
-        // of orders being projected) — but this function itself must NOT
-        // exclude cancelled rows the way goalsIsValidAmazonRow does, since
-        // counting cancellations is the entire point here.
-        //
-        // Excludes the currently-viewed month from the average — a
-        // partial, still-in-progress month's cancellation count is
-        // artificially low (many of its orders haven't had time to cancel
-        // yet), which would bias the rate down right when it matters most.
-        // POOLED across all other full months found (total cancelled ÷
-        // total orders), not a simple average of each month's own rate —
-        // avoids a single low-volume month swinging the average as much as
-        // a normal one. Returns null (no discount applied) if there's no
-        // full historical month to compute from yet, rather than guessing.
-        function computeAmzCancelRate(rows, excludeYear, excludeMonth) {
-          const byOrder = new Map(); // order_id -> { ym, cancelled }
-          rows.forEach(r => {
-            if ((r.promotion_ids || '').toLowerCase().includes('vine')) return;
-            const d = normalizeDate(r.date);
-            if (!d) return;
-            const ym = d.substring(0, 7); // 'YYYY-MM'
-            const y = parseInt(d.substring(0, 4), 10), m = parseInt(d.substring(5, 7), 10);
-            if (y === excludeYear && m === excludeMonth) return;
-            if (!r.order_id) return;
-            const cancelled = (r.status || '').toLowerCase().trim() === 'cancelled';
-            const existing = byOrder.get(r.order_id);
-            // An order's line items should all share one status, but if
-            // they ever disagree, treat the order as cancelled if ANY
-            // line item says so.
-            byOrder.set(r.order_id, { ym, cancelled: cancelled || (existing ? existing.cancelled : false) });
-          });
-          if (!byOrder.size) return null;
-          let total = 0, cancelledCount = 0;
-          byOrder.forEach(o => { total++; if (o.cancelled) cancelledCount++; });
-          return total > 0 ? cancelledCount / total : null;
-        }
-        function parseGoalsDollar(val) {
-          const n = parseFloat(String(val || '').replace(/[$,()]/g, ''));
-          return isNaN(n) ? null : n;
-        }
-        function findGoalsRow(rows, year, month) {
-          const monthAbbr = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][month - 1];
-          const target = `${monthAbbr}-${String(year).slice(2)}`;
-          return rows.find(r => (r[0] || '').trim() === target) || null;
-        }
-
-        const [goalsAmzCsv, goalsWebCsv] = await Promise.all([
-          fetch('https://docs.google.com/spreadsheets/d/1trsHDgVSLprsOOjOuFWGZRDqVOV-eII3/export?format=csv&gid=332019976' + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : '').catch(() => ''),
-          fetch('https://docs.google.com/spreadsheets/d/1trsHDgVSLprsOOjOuFWGZRDqVOV-eII3/export?format=csv&gid=1655791223' + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : '').catch(() => ''),
-        ]);
-        const goalsAmzRows = parseCsv2D(goalsAmzCsv);
-        const goalsWebRows = parseCsv2D(goalsWebCsv);
-
-        const goalsRowAmz = findGoalsRow(goalsAmzRows, cfg.year, cfg.month);
-        const goalsRowWeb = findGoalsRow(goalsWebRows, cfg.year, cfg.month);
-        // Column positions below (N/13, Q/16, X/23) are MiGuard's own confirmed
-        // layout on its dedicated goals tab (gid=332019976 per Jaclyn) — NOT
-        // the O/T/AD layout this Goals Tracker feature originally shipped with
-        // on évolis's own tab. Don't assume this matches any other brand's tab.
-        console.log('[GoalsTracker][qa] Amazon goals row found:', !!goalsRowAmz, goalsRowAmz ? { overall: goalsRowAmz[13], organic: goalsRowAmz[16], ads: goalsRowAmz[23] } : null);
-        console.log('[GoalsTracker][qa] Website goals row found (unused — MiGuard has no Website channel):', !!goalsRowWeb, goalsRowWeb ? { overall: goalsRowWeb[14], organic: goalsRowWeb[19], ads: goalsRowWeb[29] } : null);
-
-        // Live actual revenue, pending-inclusive, netted against returns
-        // (a returned sale shouldn't count toward a sales goal; a
-        // pending one should, since it hasn't been returned).
-        const amzGoalsActual = aggregateRange(amzRows, mtdStartStr, mtdEndStr, goalsIsValidAmazonRow).totalRevenue - amzReturnsMtd.totalAmt;
-        const wmtGoalsActual = wmtMtd.totalRevenue - wmtReturnsMtd.totalAmt; // wmtMtd already pending-inclusive, confirmed above
-        const webGoalsActual = webMtd.totalRevenue - webReturnsMtd.totalAmt; // webMtd already pending-inclusive, confirmed above
-        const amzWmtActual = amzGoalsActual + wmtGoalsActual;
-
-        // Amazon+Walmart's own Ad-attributed portion of amzWmtActual,
-        // reusing blendedSpend/blendedSales-style logic isn't available
-        // yet at this point in the function (computed further below) —
-        // approximated here from the same adOrdersCsv this function
-        // already has in scope, scoped to Amazon (Walmart's own ad-sales
-        // $ isn't separately available from wmtAdvRows at this point;
-        // flagged below rather than silently guessed).
-        let amzAdActual = null;
-        if (adCacheRows.length) {
-          // Advertising cache (SP + SB + SD), 2026-10-27 — was the Ad Orders cache.
-          amzAdActual = adCacheMonth(cfg.year, cfg.month).reduce((s, r) => s + parseAmt(r.sales), 0);
-        }
-        const amzOrganicActual = amzAdActual != null ? Math.max(0, amzWmtActual - amzAdActual) : null;
-        // Units alongside the dollars (2026-11-02 per Jaclyn) — same order
-        // population as the dollars (pending kept, cancelled/Vine out, net of
-        // returns); ad units from the Advertising cache; organic = total − ad.
-        const amzGoalsUnits = Math.max(0, aggregateRange(amzRows, mtdStartStr, mtdEndStr, goalsIsValidAmazonRow).totalUnits - amzReturnsMtd.totalQty);
-        const amzAdUnitsGT = adCacheRows.length ? adCacheMonth(cfg.year, cfg.month).reduce((s, r) => s + (parseInt(String(r.ad_units || '').replace(/^'/, ''), 10) || 0), 0) : null;
-        const amzOrganicUnitsGT = amzAdUnitsGT != null ? Math.max(0, amzGoalsUnits - amzAdUnitsGT) : null;
-
-        // Real, MiGuard-specific rate — computed once here, reused by all
-        // three gauges below (Total/Organic/Ad all pace off the same
-        // underlying order cancellation behavior).
-        const amzCancelRate = computeAmzCancelRate(amzRows, cfg.year, cfg.month);
-
-        // Progress ring — plain SVG, deliberately not Chart.js. A single-
-        // value gauge like this doesn't need a charting library, and SVG
-        // sidesteps the whole canvas-reuse bug class entirely (already
-        // hit twice on this exact page — see the donut/trend chart fixes
-        // above) since it's DOM-based, not canvas-based, and just
-        // re-renders as a fresh string on every toggle click with
-        // nothing to destroy first.
-        // Sized up 2026-09-10 per Jaclyn (was looking small) — ring 96px
-        // -> 140px, all text bumped up a size.
-        // RESTYLED 2026-10-05 per Jaclyn: every ring has a white track and a
-        // center shaded green/red by whether we're projecting to hit or miss. Same math as before — ring
-        // fill = actual ÷ goal; color + center shade = projection (MTD) or
-        // final result (Last Month).
-        function buildGaugeSvg(pct, colorHex, trackColor, size, stroke, centerFill) {
-          size = size || 140; stroke = stroke || 14;
-          const r = (size - stroke) / 2, c = size / 2;
-          const circumference = 2 * Math.PI * r;
-          const clamped = Math.max(0, Math.min(100, pct));
-          const dashOffset = circumference * (1 - clamped / 100);
-          return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
-            ${centerFill ? `<circle cx="${c}" cy="${c}" r="${r - stroke / 2}" fill="${centerFill}"/>` : ''}
-            <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${trackColor || 'var(--border)'}" stroke-width="${stroke}"/>
-            <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${colorHex}" stroke-width="${stroke}"
-              stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"/>
-          </svg>`;
-        }
-
-        function renderGoalsGroup(actualOverall, actualAds, actualOrganic, goalRow, cancelRate, units) {
-          units = units || {};
-          const fmtU = u => u == null ? '' : ` (${Math.round(u).toLocaleString()} unit${Math.round(u) === 1 ? '' : 's'})`;
-          if (!goalRow) return `<div style="color:var(--muted);font-size:13px;flex:1;text-align:center;padding:20px;">No goals row found for this month.</div>`;
-          // MiGuard's own goals tab: Total Sales Goal = col N (13), Organic
-          // Sales Goal = col Q (16), Ad Sales Goal = col X (23) — per Jaclyn.
-          const overallGoal = parseGoalsDollar(goalRow[13]);
-          const organicGoal = parseGoalsDollar(goalRow[16]);
-          const adsGoal = parseGoalsDollar(goalRow[23]);
-          const fmtD = n => '$' + Math.round(n).toLocaleString();
-          const GREEN = '#1db88a', RED = '#db372d';
-
-          // Shared math for one gauge — unchanged rules from the previous version.
-          function gaugeState(actual, goal, u) {
-            if (goal == null || actual == null) return null;
-            const actualPct = goal > 0 ? Math.round((actual / goal) * 100) : 0;
-            let projected = actual, onPace, statusText;
-            if (cfg.isPartial) {
-              // MTD — run-rate projection, discounted by the historical cancel rate.
-              const daysInMonth = new Date(cfg.year, cfg.month, 0).getDate();
-              const rawProjected = cfg.day > 0 ? (actual / cfg.day) * daysInMonth : actual;
-              // 2026-11-02: `actual` is already cancel-adjusted (only the pending
-              // orders are discounted — see adjusted actuals below), so the
-              // projection is a plain run-rate with no second discount.
-              projected = rawProjected;
-              onPace = goal > 0 && projected >= goal;
-              // Units get the same run-rate × (1 − cancel rate) factor as the dollars.
-              const uProj = u == null ? null : (cfg.day > 0 ? (u / cfg.day) * daysInMonth : u);
-              statusText = `Projecting ${fmtD(projected)}${fmtU(uProj)}`;
-            } else {
-              onPace = actualPct >= 100;
-              // Per Jaclyn 2026-10-06: show the actual total reached (colored
-              // green if the goal was hit, red if missed) instead of the words
-              // "Hit goal" / "Missed goal".
-              statusText = fmtD(actual) + fmtU(u);
+        const goalsBody = document.getElementById('ov-goal-tracker-body');
+        if (goalsBody) {
+          const GT_CFG = {   // = Hub BRAND_GOAL_CONFIG['r-miguard']
+            goalFile: '1trsHDgVSLprsOOjOuFWGZRDqVOV-eII3', goalGid: '332019976',
+            goalCols: { total: 13, organic: 16, ads: 23 },
+            goal: { total: 3047, organic: 2157, ads: 890 },
+            amazonFile: '1SiYu8e2-Pfi14Aiuf6SAFytWVXb4_dtdNFT6wvLFPok', ordersGid: '1608462008',
+            adsFile: '13cN301QZxkEGy6-8LfdzB8zmsHhUKwZqz6lsXKUJcnI', adsGid: '1828047583',
+          };
+          // ── Hub helpers (renamed with a gt prefix) ──
+          function gtParseCsvRows(csv) {
+            const rows = [];
+            let row = [], field = '', inQuotes = false;
+            for (let i = 0; i < csv.length; i++) {
+              const c = csv[i];
+              if (inQuotes) {
+                if (c === '"') { if (csv[i + 1] === '"') { field += '"'; i++; } else inQuotes = false; }
+                else field += c;
+              } else if (c === '"') inQuotes = true;
+              else if (c === ',') { row.push(field); field = ''; }
+              else if (c === '\r') { /* skip */ }
+              else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+              else field += c;
             }
-            return { actualPct, onPace, statusText, color: onPace ? GREEN : RED };
+            if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+            return rows;
           }
-          // Shown in both periods while anything is still pending (matches the Medaltus Hub card).
-          const cancelLine = () => (units.pendingOrders > 0)
-            ? `<div style="font-size:10.5px;color:var(--muted);margin-top:3px;">${units.pendingOrders} pending · ${cancelRate != null ? `adj. ${(cancelRate * 100).toFixed(1)}%` : 'no cancel-rate history yet'}</div>` : '';
+          function gtParseCsvObjects(csv) {
+            const rows = gtParseCsvRows(csv);
+            if (rows.length < 2) return [];
+            const headers = rows[0].map(h => h.trim());
+            return rows.slice(1).map(vals => {
+              const obj = {};
+              headers.forEach((h, i) => { obj[h] = (vals[i] || '').trim(); });
+              return obj;
+            }).filter(o => Object.values(o).some(v => v));
+          }
+          const gtIsCsvText = t => { t = (t || '').trim(); return t.length > 0 && !t.startsWith('<') && !t.startsWith('{'); };
+          function gtParseGoalAmt(v) {
+            if (v == null) return null;
+            const n = parseFloat(String(v).replace(/[$,]/g, '').trim());
+            return isNaN(n) ? null : n;
+          }
+          function gtIsGoalsValidRow(row) {
+            const status = (row.status || '').toLowerCase().trim();
+            if (status === 'cancelled') return false;
+            if ((row.promotion_ids || '').toLowerCase().includes('vine')) return false;
+            return true;
+          }
+          const GT_UNSETTLED = new Set(['pending', 'unshipped', 'partiallyshipped', 'created', 'acknowledged']);
+          function gtSumOrdersRevenue(rows, year, month, throughDay) {
+            const mm = String(month).padStart(2, '0');
+            const startStr = `${year}-${mm}-01`;
+            const endStr = `${year}-${mm}-${String(throughDay).padStart(2, '0')}`;
+            const filtered = rows.filter(r => {
+              const d = normalizeDate(r.date);
+              return d && d >= startStr && d <= endStr && gtIsGoalsValidRow(r);
+            });
+            const orderTotals = {};
+            filtered.forEach(r => {
+              if (!r.order_id) return;
+              orderTotals[r.order_id] = (orderTotals[r.order_id] || 0) + parseAmt(r.item_price);
+            });
+            return Object.values(orderTotals).reduce((s2, v) => s2 + v, 0);
+          }
+          function gtSumOrdersRevenueDetailed(rows, year, month, throughDay) {
+            const mm = String(month).padStart(2, '0');
+            const startStr = `${year}-${mm}-01`;
+            const endStr = `${year}-${mm}-${String(throughDay).padStart(2, '0')}`;
+            const orders = {};
+            for (const r of rows) {
+              const d = normalizeDate(r.date);
+              if (!d || d < startStr || d > endStr || !gtIsGoalsValidRow(r) || !r.order_id) continue;
+              const o = orders[r.order_id] || (orders[r.order_id] = { value: 0, pending: false });
+              o.value += parseAmt(r.item_price);
+              if (GT_UNSETTLED.has((r.status || '').toLowerCase().trim())) o.pending = true;
+            }
+            let total = 0, pendingValue = 0, pendingOrders = 0;
+            for (const o of Object.values(orders)) {
+              total += o.value;
+              if (o.pending) { pendingValue += o.value; pendingOrders++; }
+            }
+            return { total, pendingValue, pendingOrders };
+          }
+          function gtSumAdSales(rows, year, month) {
+            const matches = rows.filter(r => parseInt(r.year, 10) === year && parseInt(r.month, 10) === month);
+            if (matches.length === 0) return null;
+            if (matches.length === 1) return parseAmt(matches[0].sales);
+            matches.sort((a, b) => String(b.last_updated || '').localeCompare(String(a.last_updated || '')));
+            return parseAmt(matches[0].sales);
+          }
+          function gtComputeCancelRateFromRows(rows) {
+            const nowGT = new Date();
+            const currentKey = `${nowGT.getFullYear()}-${nowGT.getMonth() + 1}`;
+            const orders = {};
+            for (const r of rows) {
+              const oid = (r.order_id || '').trim();
+              if (!oid) continue;
+              const d = normalizeDate(r.date);
+              if (!d) continue;
+              const [y, m] = d.split('-').map(Number);
+              const isCancelled = (r.status || '').trim().toLowerCase() === 'cancelled';
+              const isVine = (r.promotion_ids || '').toLowerCase().includes('vine');
+              if (!orders[oid]) orders[oid] = { cancelled: false, vine: false, year: y, month: m };
+              if (isCancelled) orders[oid].cancelled = true;
+              if (isVine) orders[oid].vine = true;
+            }
+            const monthKeys = Object.values(orders).map(o => `${o.year}-${o.month}`);
+            const distinctMonths = [...new Set(monthKeys)].sort(); // text sort — same as the Hub
+            if (distinctMonths.length === 0) return null;
+            const windowStartKey = distinctMonths[0];
+            let total = 0, cancelled = 0;
+            for (const o of Object.values(orders)) {
+              if (o.vine) continue;
+              const key = `${o.year}-${o.month}`;
+              if (key === currentKey || key === windowStartKey) continue;
+              total++;
+              if (o.cancelled) cancelled++;
+            }
+            return total > 0 ? cancelled / total : null;
+          }
+          const gtFetch = (fid, gid) => fetch(`https://docs.google.com/spreadsheets/d/${fid}/export?format=csv&gid=${gid}&_cb=${Date.now()}`)
+            .then(r => r.ok ? r.text() : '').catch(() => '');
 
-          // Hero: Total Sales
-          // highlight = true only for Total Sales (per Jaclyn 2026-10-06): white
-          // track + shaded center. Organic/Ad keep the original grey track and
-          // no center fill, at the same large size.
-          // LIVE line (2026-10-27 per Jaclyn, matching the Medaltus Hub cards):
-          // dollar sales booked so far this month — pending included, as in
-          // the rest of the Goal Tracker. Total and Organic are discounted by
-          // the cancel rate (same adjustment as the projection); Ad Sales is
-          // shown as booked. Month to Date only — in Last Month the line
-          // above already shows the final number.
-          function liveLine(actual, applyCancel, u) {
-            if (!cfg.isPartial) return '';
-            const adj = 1; // amounts are already cancel-adjusted (pending-only) before they get here
-            const v = actual == null ? null : actual * adj;
-            return `<div class="gt-live"><span class="gt-live-dot"></span>LIVE: <strong>${v == null ? '—' : fmtD(v)}</strong>${v == null || u == null ? '' : fmtU(u * adj)}</div>`;
+          // ── Skinuva's gauge (styling only) ──
+          function gtBuildGaugeSvg(pct, colorHex, trackColor, size, stroke, centerFill, linecap) {
+            size = size || 140; stroke = stroke || 14;
+            const r = (size - stroke) / 2, c = size / 2;
+            const circumference = 2 * Math.PI * r;
+            const clamped = Math.max(0, Math.min(100, pct));
+            const dashOffset = circumference * (1 - clamped / 100);
+            return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
+              ${centerFill ? `<circle cx="${c}" cy="${c}" r="${r - stroke / 2}" fill="${centerFill}"/>` : ''}
+              <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${trackColor || 'var(--border)'}" stroke-width="${stroke}"/>
+              <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${colorHex}" stroke-width="${stroke}"
+                stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" stroke-linecap="${linecap || 'round'}"/>
+            </svg>`;
           }
-          function bigGauge(label, actual, goal, highlight, applyCancel, u) {
-            const track = highlight ? '#ffffff' : 'var(--border)';
-            const st = gaugeState(actual, goal, u);
+          function gtBuildGoalGaugeHtml(metricLabel, actual, goal, cfg, daysInMonth, cancelRate, featured, opts) {
+            opts = opts || {};
+            const applyCancel = !!opts.applyCancel && cfg.isPartial && cancelRate != null;
+            const adjActual = (actual != null && applyCancel) ? actual * (1 - cancelRate) : actual;
+            const GREEN = '#1db88a', RED = '#db372d';
             const size = 170, stroke = 16;
-            if (!st) {
-              return `<div style="text-align:center;flex:0 0 auto;min-width:220px;">
-                <div style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px;">${label}</div>
-                <div style="position:relative;width:${size}px;height:${size}px;margin:0 auto;">
-                  ${buildGaugeSvg(0, track, track, size, stroke, highlight ? 'rgba(255,255,255,.55)' : null)}
-                  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);font-weight:600;">${goal == null ? 'No goal set' : 'Not available yet'}</div>
-                </div>
-                <div style="font-size:14px;color:var(--navy);margin-top:12px;">Goal <strong>${goal == null ? '—' : fmtD(goal)}</strong></div>
-                ${liveLine(actual, applyCancel, u)}
+            const fmtD = n => '$' + Math.round(n).toLocaleString();
+            const hubExtras = () => {
+              const noteDiv = t => `<div style="font-size:10.5px;color:var(--muted);margin-top:3px;">${t}</div>`;
+              const live = v => cfg.isPartial ? `<div style="font-size:12px;color:var(--navy);margin-top:3px;display:flex;align-items:center;justify-content:center;gap:5px;"><span style="width:7px;height:7px;border-radius:50%;background:#1db88a;display:inline-block;"></span>LIVE: <strong>${v}</strong></div>` : '';
+              if (actual == null) return live('—');
+              const raw = cfg.isPartial ? (cfg.day > 0 ? actual * (daysInMonth / cfg.day) : actual) : actual;
+              const proj = (cfg.isPartial && applyCancel) ? raw * (1 - cancelRate) : raw;
+              let note = '';
+              if (opts.note !== undefined) note = opts.note ? noteDiv(opts.note) : '';
+              else if (opts.applyCancel && actual != null) note = noteDiv(cancelRate != null ? `adj. ${Math.round(cancelRate * 100)}% cancel rate` : 'no cancel history');
+              return `<div style="font-size:14px;font-weight:700;color:var(--navy);margin-top:10px;">${cfg.isPartial ? 'Projecting ' : ''}${fmtD(proj)}</div>` + live(fmtD(adjActual)) + note;
+            };
+            if ((goal == null || goal <= 0) && !featured) {
+              return `<div style="text-align:center;">
+                <div style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:10px;">${metricLabel}</div>
+                <div style="width:140px;height:140px;margin:0 auto;border-radius:50%;border:14px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;padding:20px;box-sizing:border-box;">No goal set</div>
+                ${hubExtras()}
               </div>`;
             }
-            // Opaque tints (not transparent) so they read clearly against the sand panel:
-            // ~30% of our red (#db372d) / green (#24e9a3) mixed with white.
-            const fill = highlight ? (st.onPace ? '#c4f6e4' : '#f4c3c0') : null;
-            return `<div style="text-align:center;flex:0 0 auto;min-width:220px;">
-              <div style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px;">${label}</div>
+            if (goal == null || goal <= 0 || actual == null) {
+              return `<div style="text-align:center;">
+                <div style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px;">${metricLabel}</div>
+                <div style="position:relative;width:${size}px;height:${size}px;margin:0 auto;">
+                  ${gtBuildGaugeSvg(0, '#ffffff', '#ffffff', size, stroke, 'rgba(255,255,255,.55)')}
+                  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);font-weight:600;">${goal == null || goal <= 0 ? 'No goal set' : 'Not available yet'}</div>
+                </div>
+                <div style="font-size:14px;color:var(--navy);margin-top:12px;">Goal <strong>${goal == null || goal <= 0 ? '—' : fmtD(goal)}</strong></div>
+                ${hubExtras()}
+              </div>`;
+            }
+            const actualPct = Math.round((adjActual / goal) * 100);
+            const liveLine = (fs) => cfg.isPartial
+              ? `<div style="font-size:${fs}px;color:var(--navy);margin-top:3px;display:flex;align-items:center;justify-content:center;gap:5px;"><span style="width:7px;height:7px;border-radius:50%;background:#1db88a;display:inline-block;"></span>LIVE: <strong>${fmtD(adjActual)}</strong></div>`
+              : '';
+            let onPace, statusText, cancelLine = '';
+            if (cfg.isPartial) {
+              const rawProjected = cfg.day > 0 ? actual * (daysInMonth / cfg.day) : actual;
+              const projected = applyCancel ? rawProjected * (1 - cancelRate) : rawProjected;
+              onPace = projected >= goal;
+              statusText = 'Projecting ' + fmtD(projected);
+              cancelLine = opts.applyCancel ? `<div style="font-size:10.5px;color:var(--muted);margin-top:3px;">${cancelRate != null ? `adj. ${Math.round(cancelRate * 100)}% cancel rate` : 'no cancel history'}</div>` : '';
+            } else {
+              onPace = actual >= goal;
+              statusText = 'Revenue ' + fmtD(actual);
+            }
+            if (opts.note !== undefined) cancelLine = opts.note ? `<div style="font-size:10.5px;color:var(--muted);margin-top:3px;">${opts.note}</div>` : '';
+            if (!featured) {
+              const ringColor = onPace ? 'var(--green)' : 'var(--danger)';
+              return `<div style="text-align:center;">
+                <div style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:10px;">${metricLabel}</div>
+                <div style="position:relative;width:140px;height:140px;margin:0 auto;">
+                  ${gtBuildGaugeSvg(actualPct, ringColor, 'var(--border)', 140, 14, null, 'butt')}
+                  <div style="position:absolute;top:0;left:0;width:140px;height:140px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--navy);font-family:var(--font-subheader);">${actualPct}%</div>
+                </div>
+                <div style="font-size:14px;font-weight:700;color:var(--navy);margin-top:10px;">${statusText}</div>
+                <div style="font-size:14px;font-weight:700;color:var(--navy);margin-top:2px;">Goal ${fmtD(goal)}</div>
+                ${liveLine(12)}
+                ${cancelLine}
+              </div>`;
+            }
+            const color = onPace ? GREEN : RED;
+            const fill = onPace ? '#c4f6e4' : '#f4c3c0';
+            return `<div style="text-align:center;">
+              <div style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px;">${metricLabel}</div>
               <div style="position:relative;width:${size}px;height:${size}px;margin:0 auto;">
-                ${buildGaugeSvg(st.actualPct, st.color, track, size, stroke, fill)}
-                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;color:${st.color};">${st.actualPct}%</div>
+                ${gtBuildGaugeSvg(actualPct, color, '#ffffff', size, stroke, fill)}
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;color:${color};">${actualPct}%</div>
               </div>
-              <div style="font-size:15px;font-weight:600;color:${st.color};margin-top:12px;">${st.statusText}</div>
+              <div style="font-size:15px;font-weight:600;color:${color};margin-top:12px;">${statusText}</div>
               <div style="font-size:15px;color:var(--navy);margin-top:2px;">Goal <strong>${fmtD(goal)}</strong></div>
-              ${liveLine(actual, applyCancel, u)}
-              ${cancelLine()}
+              ${liveLine(13)}
+              ${cancelLine}
             </div>`;
           }
 
-          // All three rings the same large size, spread across the full panel
-          // width. Only Total Sales gets the white track + shaded center (light
-          // red = projecting to miss, light green = on pace).
-          return `<div style="display:flex;align-items:flex-start;justify-content:space-around;gap:24px;flex:1;flex-wrap:wrap;width:100%;">
-            ${bigGauge('Total Sales', actualOverall, overallGoal, true, true, units.overall)}
-            ${bigGauge('Organic Sales', actualOrganic, organicGoal, false, true, units.organic)}
-            ${bigGauge('Ad Sales', actualAds, adsGoal, false, false, units.ads)}
-          </div>`;
-        }
+          const [gtGoalsCsv, gtOrdersCsv, gtAdsCsv] = await Promise.all([
+            gtFetch(GT_CFG.goalFile, GT_CFG.goalGid),
+            gtFetch(GT_CFG.amazonFile, GT_CFG.ordersGid),
+            gtFetch(GT_CFG.adsFile, GT_CFG.adsGid),
+          ]);
 
-        const goalsBodyAmzEl = document.getElementById('ov-goals-body-amz');
-        const goalsBodyWebEl = document.getElementById('ov-goals-body-web');
-        // Cancel-adjusted actuals (2026-11-02 per Jaclyn, matches the Medaltus
-        // Hub card): settled orders count in full; only PENDING orders are
-        // discounted by the historical cancel rate, since shipped orders can't
-        // cancel anymore. Ad Sales/ad units stay as booked; organic = adjusted
-        // total − ad. Rings, LIVE line, Last Month total and the MTD run-rate
-        // projection all use these.
-        const gtKeep = amzCancelRate != null ? 1 - amzCancelRate : 1;
-        const gtSettled = aggregateRange(amzRows, mtdStartStr, mtdEndStr, isValidAmazonRow);
-        const gtBooked = aggregateRange(amzRows, mtdStartStr, mtdEndStr, goalsIsValidAmazonRow);
-        const gtPendRev = Math.max(0, gtBooked.totalRevenue - gtSettled.totalRevenue);
-        const gtPendUnits = Math.max(0, gtBooked.totalUnits - gtSettled.totalUnits);
-        const gtPendOrders = new Set(gtBooked.filteredRows.filter(r => (r.status || '').toLowerCase().trim() === 'pending').map(r => r.order_id).filter(Boolean)).size;
-        const gtAdjTotal = (gtSettled.totalRevenue - amzReturnsMtd.totalAmt) + gtPendRev * gtKeep + wmtGoalsActual;
-        const gtAdjOrganic = amzAdActual != null ? Math.max(0, gtAdjTotal - amzAdActual) : null;
-        const gtAdjUnits = Math.max(0, gtSettled.totalUnits - amzReturnsMtd.totalQty) + gtPendUnits * gtKeep;
-        const gtAdjOrgUnits = amzAdUnitsGT != null ? Math.max(0, gtAdjUnits - amzAdUnitsGT) : null;
-        if (goalsBodyAmzEl) goalsBodyAmzEl.innerHTML = renderGoalsGroup(gtAdjTotal, amzAdActual, gtAdjOrganic, goalsRowAmz, amzCancelRate, { overall: gtAdjUnits, ads: amzAdUnitsGT, organic: gtAdjOrgUnits, pendingOrders: gtPendOrders });
-        if (goalsBodyWebEl) goalsBodyWebEl.innerHTML = renderGoalsGroup(webGoalsActual, null, webGoalsActual, goalsRowWeb);
-      } catch (err) {
-        console.warn('[GoalsTracker] failed:', err.message);
-        const goalsBodyAmzEl = document.getElementById('ov-goals-body-amz');
-        const goalsBodyWebEl = document.getElementById('ov-goals-body-web');
-        const failHtml = '<div style="color:var(--danger);flex:1;text-align:center;padding:20px;">Goals Tracker failed to load — check console.</div>';
-        if (goalsBodyAmzEl) goalsBodyAmzEl.innerHTML = failHtml;
-        if (goalsBodyWebEl) goalsBodyWebEl.innerHTML = failHtml;
+          // Goal (Hub fetchLiveGoal): this month's row, col A "Mmm-YY".
+          const monthStrGT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][cfg.month - 1] + '-' + String(cfg.year).slice(2);
+          const goalsRowGT = gtGoalsCsv ? gtParseCsvRows(gtGoalsCsv).find(r => (r[0] || '').trim() === monthStrGT) : null;
+          const goal = goalsRowGT
+            ? { total: gtParseGoalAmt(goalsRowGT[GT_CFG.goalCols.total]), organic: gtParseGoalAmt(goalsRowGT[GT_CFG.goalCols.organic]), ads: gtParseGoalAmt(goalsRowGT[GT_CFG.goalCols.ads]) }
+            : GT_CFG.goal;
+          if (!goalsRowGT) console.warn('[MiGuard][overview][goals] no goals row for', monthStrGT, '— using the Hub snapshot goal');
+
+          // Actuals (Hub loadBrandActual — MiGuard: Amazon only, no Walmart / CA).
+          const gtAmz = gtIsCsvText(gtOrdersCsv) ? gtParseCsvObjects(gtOrdersCsv) : [];
+          const gtAds = gtIsCsvText(gtAdsCsv) ? gtParseCsvObjects(gtAdsCsv) : [];
+          const thru = cfg.day;
+          let gtTotal = null, gtAdsActual = null, gtOrganic = null, gtCancelRate = null, lmNote;
+          if (gtAmz.length) {
+            let total = gtSumOrdersRevenue(gtAmz, cfg.year, cfg.month, thru);
+            const usAds = gtSumAdSales(gtAds, cfg.year, cfg.month);
+            const ads = usAds === null ? null : usAds;
+            if (!cfg.isPartial) {
+              const a = gtSumOrdersRevenueDetailed(gtAmz, cfg.year, cfg.month, thru);
+              const pendingOrders = a.pendingOrders;
+              const pendingValue = a.pendingValue;
+              const lmRate = pendingOrders > 0 ? gtComputeCancelRateFromRows(gtAmz) : null;
+              if (pendingOrders > 0 && lmRate !== null) total -= pendingValue * lmRate;
+              lmNote = pendingOrders > 0
+                ? `${pendingOrders} pending${lmRate != null ? ` · adj. ${Math.round(lmRate * 100)}%` : ''}`
+                : 'closed · no pending';
+            } else {
+              gtCancelRate = gtComputeCancelRateFromRows(gtAmz);
+            }
+            if (usAds === null) console.warn(`[MiGuard][overview][goals] no Advertising Cache row for ${cfg.year}-${cfg.month} yet — Ad + Organic show "Not available yet"`);
+            gtTotal = total;
+            gtAdsActual = ads;
+            gtOrganic = ads === null ? null : Math.max(0, total - ads);
+            console.log('[MiGuard][overview][goals] (Hub logic) total', total.toFixed(2), '| ads', ads, '| organic', gtOrganic, '| cancel rate', gtCancelRate, lmNote ? '| ' + lmNote : '', '| goal', goal);
+          } else {
+            console.warn('[MiGuard][overview][goals] Amazon orders came back empty — all three rings "Not available yet" (same as the Hub)');
+          }
+
+          const daysInMonthGT = new Date(cfg.year, cfg.month, 0).getDate();
+          const lmOpt = cfg.isPartial ? {} : { note: lmNote };
+          goalsBody.innerHTML =
+            gtBuildGoalGaugeHtml('Total Sales', gtTotal, goal.total, cfg, daysInMonthGT, gtCancelRate, true, Object.assign({ applyCancel: true }, lmOpt)) +
+            gtBuildGoalGaugeHtml('Organic Sales', gtOrganic, goal.organic, cfg, daysInMonthGT, gtCancelRate, false, Object.assign({ applyCancel: true }, lmOpt)) +
+            gtBuildGoalGaugeHtml('Ad Sales', gtAdsActual, goal.ads, cfg, daysInMonthGT, null, false, { applyCancel: false });
+        }
+      } catch (e) {
+        console.warn('[MiGuard][overview] Goal Tracker failed:', e.message);
+        const goalsBody = document.getElementById('ov-goal-tracker-body');
+        if (goalsBody) goalsBody.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:20px 0;grid-column:1/-1;flex:1;">Goal Tracker failed to load.</div>`;
       }
 
       // -- Ad Spend / Blended ACOS -- Amazon (prorated monthly estimate) + Website (real MTD) --
@@ -23074,6 +23229,41 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
       // hardcoded here has no MiGuard equivalent in the Dashboard Mapping).
       const walmartSpendThisMonth = 0, walmartSalesThisMonth = 0, walmartSpendLastMonth = 0, walmartSalesLastMonth = 0;
 
+      // Channel Breakdown (Skinuva layout, 2026-12-10) — Amazon is MiGuard's
+      // only channel. Ad Spend / Ad Sales = the same figures as the Ad Spend /
+      // Ad Sales KPI cards (Advertising Cache, SP + SB + SD); Units / Orders /
+      // Revenue = settled Amazon orders, net of returns (same as the KPIs).
+      (function renderOvChannelBreakdown() {
+        const tbodyCB = document.getElementById('ov-channel-breakdown-tbody');
+        if (!tbodyCB) return;
+        const rows = [
+          { label: 'Amazon', adSpend: proratedSpend, adSales: proratedSales, units: amzMtdNetUnits, orders: amzMtd.totalOrders, revenue: amzMtdNetRevenue },
+        ];
+        tbodyCB.innerHTML = rows.map(r => {
+          const rowAov = r.orders > 0 ? r.revenue / r.orders : 0;
+          const money = v => '$' + v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          return `<tr>
+            <td>${r.label}</td>
+            <td>${money(r.adSpend)}</td>
+            <td>${money(r.adSales)}</td>
+            <td>${r.units.toLocaleString()}</td>
+            <td>${r.orders.toLocaleString()}</td>
+            <td>${money(r.revenue)}</td>
+            <td>${money(rowAov)}</td>
+          </tr>`;
+        }).join('');
+      })();
+
+      // Revenue by Channel donut (Skinuva) — Amazon only, net of returns.
+      if (window._ovDonutChart) { window._ovDonutChart.destroy(); window._ovDonutChart = null; }
+      if (amzMtdNetRevenue > 0 && typeof Chart !== 'undefined') {
+        window._ovDonutChart = new Chart(document.getElementById('chart-ov-donut'), {
+          type: 'doughnut',
+          data: { labels: ['Amazon'], datasets: [{ data: [amzMtdNetRevenue], backgroundColor: ['#001f60'], borderWidth: 0 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 10, font: { size: 12 } } } } }
+        });
+      }
+
       const blendedSpend = proratedSpend + webAdsMtd.spend + walmartSpendThisMonth;
       const blendedSpendPrev = proratedSpendPrev + webAdsPrevMtd.spend + walmartSpendLastMonth;
       const blendedSales = proratedSales + webAdsMtd.revenue + walmartSalesThisMonth;
@@ -23108,7 +23298,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
       // revenue ÷ projected orders. The % in brackets compares the projection
       // to the PRIOR month's full settled total.
       if (pendingOrderIds.size > 0) {
-        const crHist = ovCancelRate(amzRows, cfg.year, cfg.month, false);
+        const crHist = ovHubCancelRate(amzRows);
         const keep = crHist ? 1 - crHist.rate : 1;
         const dim = new Date(cfg.year, cfg.month, 0).getDate();
         const runRate = cfg.isPartial && cfg.day > 0 ? dim / cfg.day : 1;
@@ -23167,6 +23357,131 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
         setKpiProjection('ov-kpi-organic-orders', projHtml(projOrgUnits, pfOrganicUnits, fmtCount), projTitle);
         setKpiProjection('ov-kpi-organic-sales', projHtml(projOrgSales, pfOrganicSales, fmtUsd0), projTitle);
       }
+
+
+      // ── Ad Spend by Type (SP/SB/SD) — Skinuva's card (2026-12-10) ──
+      // Advertising Cache (MiGuard tab) row for the selected month.
+      try {
+        const ovAdTypeTbody = document.getElementById('ov-adtype-tbody');
+        const ovAdTypeNote = document.getElementById('ov-adtype-note');
+        if (ovAdTypeTbody) {
+          const amzAdSummaryRow = adSummaryRows.find(r => parseInt(r.year, 10) === cfg.year && parseInt(r.month, 10) === cfg.month) || {};
+          const numAdType = v => parseFloat(String(v || '').replace(/[$,%]/g, '')) || 0;
+          const adTypeRowsForChart = [
+            { key: 'sp', label: 'Sponsored Products' },
+            { key: 'sb', label: 'Sponsored Brands' },
+            { key: 'sd', label: 'Sponsored Display' },
+          ].map(t => {
+            const spend = numAdType(amzAdSummaryRow[t.key + '_spend']);
+            const sales = numAdType(amzAdSummaryRow[t.key + '_sales']);
+            return {
+              label: t.label, spend, sales,
+              units: numAdType(amzAdSummaryRow[t.key + '_ad_units']),
+              acos: sales > 0 ? (spend / sales) * 100 : null,
+              campaigns: numAdType(amzAdSummaryRow[t.key + '_campaigns_running']),
+            };
+          });
+          if (window._ovAdTypeChart) { window._ovAdTypeChart.destroy(); window._ovAdTypeChart = null; }
+          if (window._ovAdTypeSalesChart) { window._ovAdTypeSalesChart.destroy(); window._ovAdTypeSalesChart = null; }
+          const moneyAdType = v => `$${v.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+          const pctAdType = v => v == null ? '<span class="tp-dash">—</span>' : `${v.toFixed(2)}%`;
+          const totalAdTypeSpend = adTypeRowsForChart.reduce((s2, r) => s2 + r.spend, 0);
+          const totalAdTypeSales = adTypeRowsForChart.reduce((s2, r) => s2 + r.sales, 0);
+          let adTypeNote = null;
+          if (totalAdTypeSpend <= 0) {
+            adTypeNote = 'No ad spend recorded for this period yet.';
+          } else {
+            const activeAdTypes = adTypeRowsForChart.filter(r => r.spend > 0);
+            if (activeAdTypes.length === 1 && activeAdTypes[0].label === 'Sponsored Products') {
+              adTypeNote = '100% Sponsored Products this period — no active Sponsored Brands or Sponsored Display spend.';
+            } else if (activeAdTypes.length === 1) {
+              adTypeNote = `100% ${activeAdTypes[0].label} this period — no active spend in the other ad types.`;
+            }
+          }
+          if (ovAdTypeNote) {
+            if (adTypeNote) { ovAdTypeNote.style.display = ''; ovAdTypeNote.innerHTML = `ℹ ${adTypeNote}`; }
+            else { ovAdTypeNote.style.display = 'none'; ovAdTypeNote.innerHTML = ''; }
+          }
+          ovAdTypeTbody.innerHTML = adTypeRowsForChart.map(r => `
+            <tr>
+              <td>${r.label}</td>
+              <td>${moneyAdType(r.spend)}</td>
+              <td>${moneyAdType(r.sales)}</td>
+              <td>${r.units ? r.units.toLocaleString() : '<span class="tp-dash">—</span>'}</td>
+              <td>${pctAdType(r.acos)}</td>
+              <td>${r.campaigns ? r.campaigns.toLocaleString() : '<span class="tp-dash">—</span>'}</td>
+            </tr>`).join('');
+          const ovAdTypeChartOpts = {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, font: { size: 11 } } } }
+          };
+          const ovAdTypeColors = ['#001f60', '#6b7ba2', '#c9a15a'];
+          const ovAdTypeCanvas = document.getElementById('chart-ov-adtype');
+          if (ovAdTypeCanvas && totalAdTypeSpend > 0 && typeof Chart !== 'undefined') {
+            window._ovAdTypeChart = new Chart(ovAdTypeCanvas, {
+              type: 'doughnut',
+              data: { labels: adTypeRowsForChart.map(r => r.label), datasets: [{ data: adTypeRowsForChart.map(r => r.spend), backgroundColor: ovAdTypeColors, borderWidth: 0 }] },
+              options: ovAdTypeChartOpts,
+            });
+          }
+          const ovAdTypeSalesCanvas = document.getElementById('chart-ov-adtype-sales');
+          if (ovAdTypeSalesCanvas && totalAdTypeSales > 0 && typeof Chart !== 'undefined') {
+            window._ovAdTypeSalesChart = new Chart(ovAdTypeSalesCanvas, {
+              type: 'doughnut',
+              data: { labels: adTypeRowsForChart.map(r => r.label), datasets: [{ data: adTypeRowsForChart.map(r => r.sales), backgroundColor: ovAdTypeColors, borderWidth: 0 }] },
+              options: ovAdTypeChartOpts,
+            });
+          }
+        }
+      } catch (e) { console.warn('[MiGuard][overview] Ad Spend by Type failed:', e.message); }
+
+      // ── Monthly Revenue Trend (Skinuva) — Amazon only, last 6 full months ──
+      // From MiGuard's Amazon revenue-history sheet (MONTH, YEAR, REVENUE).
+      try {
+        function parseRevenueHistory(csvText) {
+          if (!isCsv(csvText)) return [];
+          const lines = csvText.trim().split('\n');
+          const headers = parseCsvLine(lines[0]).map(h => h.replace(/^"|"$/g, '').trim().toUpperCase());
+          const monthIdx = headers.indexOf('MONTH'), yearIdx = headers.indexOf('YEAR'), revenueIdx = headers.indexOf('REVENUE');
+          if (monthIdx < 0 || yearIdx < 0 || revenueIdx < 0) {
+            console.warn('[MiGuard][overview] revenue sheet missing MONTH/YEAR/REVENUE columns -- found:', headers);
+            return [];
+          }
+          const rows = [];
+          for (let i = 1; i < lines.length; i++) {
+            const cols = parseCsvLine(lines[i]);
+            const yr = parseInt((cols[yearIdx] || '').replace(/^"|"$/g, ''), 10);
+            const mo = parseInt((cols[monthIdx] || '').replace(/^"|"$/g, ''), 10);
+            const rev = parseAmt((cols[revenueIdx] || '').replace(/^"|"$/g, ''));
+            if (yr && mo >= 1 && mo <= 12 && yr >= 2015 && yr <= 2035) rows.push({ year: yr, month: mo, revenue: rev });
+          }
+          return rows;
+        }
+        const amzRevCsv = await fetch(sheetCsvUrl(AMZ_REVENUE_SHEET_ID, AMZ_REVENUE_GID) + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : '').catch(() => '');
+        const amzRevRows = parseRevenueHistory(amzRevCsv);
+        const monthlyRevenue = (rows, y, m) => { const row = rows.find(r => r.year === y && r.month === m); return row ? row.revenue : 0; };
+        const trendLabels = [], amzTrend = [];
+        let ty = now.getFullYear(), tm = now.getMonth() + 1;
+        for (let i = 0; i < 6; i++) {
+          tm -= 1; if (tm === 0) { tm = 12; ty--; }
+          trendLabels.unshift(`${monthNames[tm - 1]} '${String(ty).slice(2)}`);
+          amzTrend.unshift(monthlyRevenue(amzRevRows, ty, tm));
+        }
+        if (window._ovTrendChart) { window._ovTrendChart.destroy(); window._ovTrendChart = null; }
+        if (amzTrend.some(v => v > 0) && typeof Chart !== 'undefined') {
+          window._ovTrendChart = new Chart(document.getElementById('chart-ov-trend'), {
+            type: 'line',
+            data: { labels: trendLabels, datasets: [{ label: 'Amazon', data: amzTrend, borderColor: '#001f60', backgroundColor: 'transparent', borderWidth: 2.5, pointRadius: 3, tension: 0.3 }] },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { position: 'top', align: 'start', labels: { usePointStyle: true, pointStyle: 'line', boxWidth: 24, padding: 12, font: { size: 13 }, generateLabels: bigLegendLabels } } },
+              scales: { y: { ticks: { callback: v => '$' + Math.round(v).toLocaleString() } } } // whole dollars — MiGuard's monthly range is too narrow for Skinuva's "$3K" ticks
+            }
+          });
+        } else {
+          console.warn('[MiGuard][overview] no non-zero months found for the revenue trend chart — check the revenue-history sheet (MONTH, YEAR, REVENUE).');
+        }
+      } catch (e) { console.warn('[MiGuard][overview] Monthly Revenue Trend failed:', e.message); }
 
     } catch (err) {
       console.error('[MiGuard][overview] fetch/parse failed:', err);
