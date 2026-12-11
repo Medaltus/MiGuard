@@ -1680,6 +1680,11 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
               <button class="period-pill" data-view="organic" onclick="window._projAdsView && window._projAdsView('organic')">Organic Sales</button>
               <button class="period-pill" data-view="ad" onclick="window._projAdsView && window._projAdsView('ad')">Ad Sales</button>
             </div>
+            <!-- Revenue / Units toggle for the Organic Sales view — 2026-12-11 per Jaclyn -->
+            <div class="period-pills" id="proj-org-metric-pills" style="display:none;background:var(--white);border:1px solid var(--border);border-radius:999px;padding:4px;gap:2px;">
+              <button class="period-pill active" data-metric="revenue" onclick="window._projOrgMetric && window._projOrgMetric('revenue')">Revenue</button>
+              <button class="period-pill" data-metric="units" onclick="window._projOrgMetric && window._projOrgMetric('units')">Units</button>
+            </div>
           </div>
           <div id="legend-proj-ads" style="display:flex;align-items:center;"></div>
         </div>
@@ -15570,13 +15575,20 @@ window.initProjections = function () {
       // Goal columns — same cells the Goal Tracker reads on MiGuard's tab
       // (Q = Organic Sales goal, X = Ad Sales goal).
       const GOALS_COL_ORGANIC_GOAL = 16, GOALS_COL_ADS_GOAL = 23;
-      const goalByMonth = { organic: {}, ad: {} };
-      const [sales, goalsCsvP, advCsvP, invCsv, consCsv] = await Promise.all([
+      const GOALS_COL_ORGANIC_UNITS_GOAL = 17; // R — organic unit goal (same cell Brand Manager KPIs reads)
+      const goalByMonth = { organic: {}, ad: {}, organicUnits: {} };
+      // Subscribe & Save — "Newderm - Amazon Subscriptions Cache", miguard
+      // tab (added 2026-12-11 per Jaclyn): year, month, asin, sns_units_shipped,
+      // sns_revenue. S&S shipments are organic orders, so the Organic Sales
+      // view splits each month's organic bar into S&S + other organic.
+      const SNS_FILE = '1i94keQYY21aSh8KP-ZpvqO1MF2g0nX5ThMD93y3wU48', SNS_GID = '142767968';
+      const [sales, goalsCsvP, advCsvP, invCsv, consCsv, snsCsvP] = await Promise.all([
         window.getAmazonMonthlySales(),
         fetch(ovCsvUrl(GOALS_FILE, GOALS_GID)).then(r => r.ok ? r.text() : '').catch(() => ''),
         csvOf('SHEET_ADVERTISING'), csvOf('SHEET_PRODUCT_INVENTORY'), csvOf('SHEET_CONSIGNMENT_INVENTORY'),
+        fetch(ovCsvUrl(SNS_FILE, SNS_GID)).then(r => r.ok ? r.text() : '').catch(() => ''),
       ]);
-      const { products, byAsinMonth, monthTotal, syncStart, OTHER_KEY } = sales;
+      const { products, byAsinMonth, monthTotal, monthUnits, syncStart, OTHER_KEY } = sales;
       // Consignment — added 2026-10-05 per Jaclyn. Same sheet + rules as the
       // Inventory page's Consignment column and the Home "Units On Hand" KPI:
       // "available" column, consignment rows only (C- prefix stripped). A
@@ -15612,8 +15624,8 @@ window.initProjections = function () {
         const k = `20${mm[2]}-${String(mi + 1).padStart(2, '0')}`;
         // MiGuard's column Q held a different figure before its "Organic
         // Sales" heading row (Jun-26); organic goals are read only after it.
-        if (/^organic sales$/i.test(String(cols[GOALS_COL_ORGANIC_GOAL] || '').trim())) goalByMonth.organic = {};
-        [['organic', GOALS_COL_ORGANIC_GOAL], ['ad', GOALS_COL_ADS_GOAL]].forEach(([view, col]) => {
+        if (/^organic sales$/i.test(String(cols[GOALS_COL_ORGANIC_GOAL] || '').trim())) { goalByMonth.organic = {}; goalByMonth.organicUnits = {}; }
+        [['organic', GOALS_COL_ORGANIC_GOAL], ['ad', GOALS_COL_ADS_GOAL], ['organicUnits', GOALS_COL_ORGANIC_UNITS_GOAL]].forEach(([view, col]) => {
           const g = parseFloat(String(cols[col] || '').replace(/[$,]/g, '').trim());
           if (!isNaN(g) && g > 0) goalByMonth[view][k] = g;
         });
@@ -15628,6 +15640,36 @@ window.initProjections = function () {
         const k = `${y}-${String(m).padStart(2, '0')}`;
         if (!(k in adByMonth)) { adByMonth[k] = amt(raw); adSrc[k] = 'cache'; }
       });
+      // Ad units by month for the Organic Units view (2026-12-11): Advertising
+      // Cache ad_units (SP + SB + SD) — the same source as the Overview's
+      // Ad-Driven Units card. The Goals tab has no ad-units column.
+      const adUnitsByMonth = {};
+      parseCsvToRows(advCsvP).forEach(r => {
+        const y = parseInt(r.year, 10), m = parseInt(r.month, 10);
+        const raw = String(r.ad_units == null ? '' : r.ad_units).replace(/^'/, '').trim();
+        if (!y || !m || raw === '') return;
+        const k = `${y}-${String(m).padStart(2, '0')}`;
+        adUnitsByMonth[k] = (adUnitsByMonth[k] || 0) + (parseInt(raw, 10) || 0);
+      });
+      let projOrgMetric = 'revenue';
+      // S&S by month: one row per ASIN per month; if a month/ASIN appears
+      // twice, the newest last_updated wins. Summed across ASINs.
+      const snsByMonth = {};
+      (function () {
+        const latest = {};
+        parseCsvToRows(snsCsvP).forEach(r => {
+          const y = parseInt(r.year, 10), m = parseInt(r.month, 10);
+          if (!y || !m) return;
+          const key = `${y}-${String(m).padStart(2, '0')}|${(r.asin || '').trim().toUpperCase()}`;
+          if (!latest[key] || String(r.last_updated || '') > String(latest[key].last_updated || '')) latest[key] = r;
+        });
+        Object.entries(latest).forEach(([key, r]) => {
+          const ym = key.split('|')[0];
+          const e = snsByMonth[ym] = snsByMonth[ym] || { units: 0, revenue: 0 };
+          e.units += parseInt(String(r.sns_units_shipped || '').replace(/[^0-9.-]/g, ''), 10) || 0;
+          e.revenue += amt(r.sns_revenue);
+        });
+      })();
       const months12 = [];
       for (let i = 11; i >= 0; i--) months12.push(new Date(lastFull.getFullYear(), lastFull.getMonth() - i, 1));
       const pts = months12.map(dt => {
@@ -15662,9 +15704,17 @@ window.initProjections = function () {
         if (!canvas || typeof Chart !== 'function') return;
         if (window._projAdsPctChart) window._projAdsPctChart.destroy();
         const titleEl = document.getElementById('proj-ads-title');
-        if (titleEl) titleEl.textContent = PROJ_VIEW_TITLES[view];
+        const asUnits = view === 'organic' && projOrgMetric === 'units';
+        if (titleEl) titleEl.textContent = asUnits ? 'Organic Units' : PROJ_VIEW_TITLES[view];
         document.querySelectorAll('#proj-ads-pills .period-pill').forEach(btn => btn.classList.toggle('active', btn.dataset.view === view));
+        const metricPills = document.getElementById('proj-org-metric-pills');
+        if (metricPills) {
+          metricPills.style.display = view === 'organic' ? 'flex' : 'none';
+          metricPills.querySelectorAll('.period-pill').forEach(btn => btn.classList.toggle('active', btn.dataset.metric === projOrgMetric));
+        }
         const noteEl = document.getElementById('proj-ads-note');
+        const legReset = document.getElementById('legend-proj-ads');
+        if (legReset) { legReset.style.flexWrap = ''; legReset.style.justifyContent = ''; }
 
         if (view === 'share') {
         {
@@ -15699,9 +15749,114 @@ window.initProjections = function () {
           return;
         }
 
+        // ── Organic Sales view — stacked bars (2026-12-11 per Jaclyn) ──
+        // Each month's organic bar (Revenue or Units, per the toggle) is split
+        // into Subscribe & Save (Subscriptions cache) + other organic, one bar
+        // per year side by side, with that year's organic goal as a dashed
+        // line. Months before S&S tracking began show one grey "S&S not
+        // tracked" bar. If S&S ever exceeds organic for a month (S&S counts
+        // by ship date, orders by order date), S&S is capped at organic.
+        if (view === 'organic') {
+          const metricKey = asUnits ? 'units' : 'revenue';
+          const organicByYm = {};
+          if (asUnits) Object.keys(adUnitsByMonth).forEach(ym => {
+            if (ym > lastFullYm || !(monthUnits[ym] > 0)) return;
+            organicByYm[ym] = Math.max(0, monthUnits[ym] - adUnitsByMonth[ym]);
+          });
+          else Object.keys(adByMonth).forEach(ym => {
+            if (ym > lastFullYm || !(monthTotal[ym] > 0)) return;
+            organicByYm[ym] = Math.max(0, monthTotal[ym] - adByMonth[ym]);
+          });
+          const goalSetO = goalByMonth[asUnits ? 'organicUnits' : 'organic'];
+          const yearsSet = new Set();
+          Object.keys(organicByYm).concat(Object.keys(goalSetO)).forEach(ym => yearsSet.add(parseInt(ym.substring(0, 4), 10)));
+          const yearsO = [...yearsSet].sort((a, b) => b - a); // newest first
+          const hexA = (hex, a) => { const h = hex.replace('#', ''); return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`; };
+          const STACK_COLORS = ['#24e9a3', '#001f60', '#c9a15a', '#8a96ad']; // newest year first
+          const NOT_TRACKED = '#ccd3d5';
+          const fmtV = asUnits ? (v => Math.round(v || 0).toLocaleString() + ' units') : (v => '$' + Math.round(v || 0).toLocaleString());
+          const fmtTick = asUnits ? (v => Math.round(v).toLocaleString()) : (v => '$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v)));
+          const info = {}; // `${yr}|${mi}` → { organic, sns, other, tracked, goal }
+          const datasets = [];
+          yearsO.forEach((yr, i) => {
+            const col = STACK_COLORS[Math.min(i, STACK_COLORS.length - 1)];
+            const snsArr = Array(12).fill(null), otherArr = Array(12).fill(null), untrackedArr = Array(12).fill(null), goalArr = Array(12).fill(null);
+            for (let mi = 0; mi < 12; mi++) {
+              const ym = `${yr}-${String(mi + 1).padStart(2, '0')}`;
+              const org = organicByYm[ym];
+              const g = goalSetO[ym];
+              if (g) goalArr[mi] = g;
+              if (org == null) { if (g) info[`${yr}|${mi}`] = { goal: g }; continue; }
+              const snsRow = snsByMonth[ym];
+              if (snsRow) {
+                const sv = Math.min(org, snsRow[metricKey]);
+                snsArr[mi] = sv; otherArr[mi] = org - sv;
+                info[`${yr}|${mi}`] = { organic: org, sns: sv, other: org - sv, tracked: true, capped: snsRow[metricKey] > org, goal: g };
+              } else {
+                untrackedArr[mi] = org;
+                info[`${yr}|${mi}`] = { organic: org, tracked: false, goal: g };
+              }
+            }
+            const stack = String(yr);
+            datasets.push({ type: 'bar', label: `${yr} · S&S`, data: snsArr, backgroundColor: col, borderWidth: 0, stack, _yr: yr, _part: 'sns', order: 2 });
+            datasets.push({ type: 'bar', label: `${yr} · Other organic`, data: otherArr, backgroundColor: hexA(col, 0.35), borderWidth: 0, stack, _yr: yr, _part: 'other', order: 2 });
+            if (untrackedArr.some(v => v != null)) datasets.push({ type: 'bar', label: `${yr} · S&S not tracked`, data: untrackedArr, backgroundColor: NOT_TRACKED, borderWidth: 0, stack, _yr: yr, _part: 'untracked', order: 2 });
+            if (goalArr.some(v => v != null)) datasets.push({ type: 'line', label: `${yr} Goal`, data: goalArr, borderColor: col === '#24e9a3' ? '#12b981' : col, backgroundColor: 'transparent', borderDash: [6, 5], borderWidth: 2, pointRadius: 0, pointHoverRadius: 3, tension: 0, spanGaps: false, fill: false, stack: `goal-${yr}`, _yr: yr, _part: 'goal', order: 1 });
+          });
+          window._projAdsPctChart = new Chart(canvas, {
+            type: 'bar',
+            data: { labels: MONTHS, datasets },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: {
+                legend: { display: false },
+                tooltip: { callbacks: {
+                  label: ctx => {
+                    if (ctx.parsed.y == null) return null;
+                    const d = ctx.dataset, inf = info[`${d._yr}|${ctx.dataIndex}`] || {};
+                    if (d._part === 'goal') return ` ${d._yr} Goal: ${fmtV(ctx.parsed.y)}` + (inf.organic != null ? ` — organic ${Math.round(inf.organic / ctx.parsed.y * 100)}% of goal` : '');
+                    if (d._part === 'untracked') return ` ${d._yr} Organic: ${fmtV(inf.organic)} (S&S not tracked yet)`;
+                    if (d._part === 'sns') return ` ${d._yr} S&S: ${fmtV(inf.sns)} (${inf.organic ? Math.round(inf.sns / inf.organic * 100) : 0}% of organic${inf.capped ? ', capped at organic' : ''})`;
+                    return ` ${d._yr} Other organic: ${fmtV(inf.other)} · Organic total ${fmtV(inf.organic)}`;
+                  },
+                } },
+              },
+              scales: {
+                x: { stacked: true, grid: { color: 'rgba(0,0,0,0.04)' } },
+                y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { callback: fmtTick } },
+              },
+            },
+          });
+          // Legend: squares for bar segments, dashed line for goals.
+          const legEl = document.getElementById('legend-proj-ads');
+          if (legEl) legEl.innerHTML = datasets.map(d => {
+            const sw = d._part === 'goal'
+              ? `<span style="width:18px;height:0;border-top:2px dashed ${d.borderColor};display:inline-block;"></span>`
+              : `<span style="width:12px;height:12px;border-radius:2px;background:${d.backgroundColor};display:inline-block;"></span>`;
+            return `<span style="display:inline-flex;align-items:center;gap:6px;margin-left:14px;font-size:12.5px;font-weight:600;color:var(--navy);white-space:nowrap;">${sw}${d.label}</span>`;
+          }).join('');
+          if (legEl) { legEl.style.flexWrap = 'wrap'; legEl.style.justifyContent = 'flex-end'; }
+          if (noteEl) noteEl.textContent = (asUnits
+            ? 'ℹ Organic units = Amazon units (excluding cancelled, pending and Vine — same as the table below) − ad units from the Advertising Cache (Sponsored Products + Brands + Display, same as the Ad-Driven Units card). S&S = units shipped through Subscribe & Save (Subscriptions Cache, sns_units_shipped).'
+            : 'ℹ Organic sales = Amazon order total (same as the table below) − ad sales (Goals sheet PPC Sales, or the Advertising Cache where that\'s blank). S&S = Subscribe & Save revenue (Subscriptions Cache, sns_revenue).')
+            + ' S&S counts by ship month while orders count by order month, so the split is close rather than exact. Full months only. Grey = months before S&S tracking began. Dashed lines = monthly Organic ' + (asUnits ? 'Units goals (Goals sheet, column R)' : 'Sales goals (Goals sheet, column Q)') + '.';
+          return;
+        }
+
         // Organic Sales / Ad Sales — one line per year.
         const byYear = {};
-        Object.keys(adByMonth).forEach(ym => {
+        // Organic Units (2026-12-11): Amazon units (same order rules as the
+        // revenue view and the table below) − Advertising Cache ad units.
+        // Full months only; a month with no ad-units row is a gap, not a 0.
+        if (asUnits) Object.keys(adUnitsByMonth).forEach(ym => {
+          if (ym > lastFullYm) return;
+          const units = monthUnits[ym];
+          if (!(units > 0)) return;
+          const y = parseInt(ym.substring(0, 4), 10), m = parseInt(ym.substring(5, 7), 10);
+          (byYear[y] = byYear[y] || Array(12).fill(null))[m - 1] = Math.max(0, units - adUnitsByMonth[ym]);
+        });
+        else Object.keys(adByMonth).forEach(ym => {
           if (ym > lastFullYm) return;
           const total = monthTotal[ym], ad = adByMonth[ym];
           let v;
@@ -15716,14 +15871,16 @@ window.initProjections = function () {
         // the month in progress and later months, so the actual markers can be
         // read against them. The actual lines are unchanged.
         const goalYear = {};
-        Object.keys(goalByMonth[view]).forEach(ym => {
+        const goalSet = goalByMonth[asUnits ? 'organicUnits' : view];
+        Object.keys(goalSet).forEach(ym => {
           const y = parseInt(ym.substring(0, 4), 10), m = parseInt(ym.substring(5, 7), 10);
-          (goalYear[y] = goalYear[y] || Array(12).fill(null))[m - 1] = goalByMonth[view][ym];
+          (goalYear[y] = goalYear[y] || Array(12).fill(null))[m - 1] = goalSet[ym];
         });
         Object.keys(goalYear).forEach(y => { if (!byYear[y]) byYear[y] = Array(12).fill(null); });
         const years = Object.keys(byYear).map(Number).sort((x, y) => y - x); // newest first
-        const fmtK = v => v == null ? '' : '$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v));
-        const fmtFull = v => '$' + Math.round(v || 0).toLocaleString();
+        const fmtK = asUnits ? (v => v == null ? '' : Math.round(v).toLocaleString())
+          : (v => v == null ? '' : '$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v)));
+        const fmtFull = asUnits ? (v => Math.round(v || 0).toLocaleString() + ' units') : (v => '$' + Math.round(v || 0).toLocaleString());
         const datasets = [];
         years.forEach((yr, i) => {
           const c = PROJ_YEAR_COLORS[Math.min(i, PROJ_YEAR_COLORS.length - 1)];
@@ -15755,12 +15912,14 @@ window.initProjections = function () {
           },
         });
         if (typeof window.renderExternalLegend === 'function') window.renderExternalLegend(window._projAdsPctChart, 'legend-proj-ads');
-        if (noteEl) noteEl.textContent = (view === 'ad'
+        if (noteEl && asUnits) noteEl.textContent = 'ℹ Monthly organic units = Amazon units (excluding cancelled, pending and Vine — same as the table below) − ad units from the Advertising Cache (Sponsored Products + Brands + Display, same as the Overview\'s Ad-Driven Units card). Full months only; months without an ad-units row are left blank. Dashed lines = monthly Organic Units goals from the Goals sheet (column R).';
+        else if (noteEl) noteEl.textContent = (view === 'ad'
           ? 'ℹ Monthly ad sales from the Goals sheet (PPC Sales column), or the Advertising Cache for months not filled in there yet. Full months only.'
           : 'ℹ Monthly organic sales = Amazon order total (same as the table below) − ad sales (Goals sheet PPC Sales, or the Advertising Cache where that\'s blank). Full months only; months without an order total are left blank.')
           + ' Dashed lines = monthly ' + (view === 'ad' ? 'Ad Sales' : 'Organic Sales') + ' goals from the Goals sheet (column ' + (view === 'ad' ? 'X' : 'Q') + '), the same goals the Goal Tracker uses.';
       }
       window._projAdsView = renderProjAdsChart;
+      window._projOrgMetric = metric => { projOrgMetric = metric; renderProjAdsChart('organic'); };
       renderProjAdsChart('share');
 
       // ── 2) Sales by Quarter ──
@@ -20992,11 +21151,17 @@ async function loadAuditResultsFromSheet() {
     const futureHtml = showFuture ? pdfxFutureOpportunitiesBlock() : '';
     return '' +
       '<div class="pdfx-page pdfx-opp-page">' +
-        '<div class="pdfx-inner" style="padding:22px 46px 26px;">' +
+        // Footer pinned to the bottom of the page (2026-12-11 per Jaclyn) —
+        // .pdfx-pin-bottom is absolute against .pdfx-page (11in tall in the
+        // export), so it sits at the page foot however short the content is.
+        // The inner's 80px bottom padding keeps that strip clear, and
+        // pdfxGrowAccomplishedImages() still measures the inner (padding
+        // included), so the images never grow into the footer.
+        '<div class="pdfx-inner" style="padding:22px 46px 80px;">' +
           pdfxHeaderBand(monthYear, 'Opportunities') +
           accomplishedHtml + futureHtml +
-          pdfxFooter(monthYear, true) +
         '</div>' +
+        '<div class="pdfx-pin-bottom">' + pdfxFooter(monthYear, true) + '</div>' +
       '</div>';
   }
 
