@@ -15987,9 +15987,8 @@ window.initProjections = function () {
         // One row per month (last 12 full months + the month in progress as
         // "MTD"), organic share in navy, ad-driven share in green, % printed
         // in each segment. Months with no ad-sales figure are left out and
-        // listed in the note. Below: the goal sales mix for the next quarter
-        // that has organic + ad goals for all three months on the Goals tab
-        // (falls back to the current quarter).
+        // listed in the note. Below: the last 3 full months' average (the
+        // proposed goal-mix row was removed 2026-12-28 per Jaclyn).
         if (view === 'share') {
           const fmt$ = v => '$' + Math.round(v || 0).toLocaleString();
           const ORG = '#6B7BA2', AD = '#F4DFD0'; // slate + sand (green was too loud), 2026-12-28 per Jaclyn
@@ -16016,21 +16015,14 @@ window.initProjections = function () {
             return barRow(r.label, orgPct, adPct, tip);
           }).join('') : '<div style="color:var(--muted);font-size:12px;padding:16px 0;">No months with both Amazon sales and ad sales yet.</div>';
 
-          // Goal mix: next quarter with full goals, else the current quarter.
-          const qMonths = (y, q) => [1, 2, 3].map(i => `${y}-${String((q - 1) * 3 + i).padStart(2, '0')}`);
-          const curQ = Math.floor(curDt.getMonth() / 3) + 1, curY = curDt.getFullYear();
-          const nextQ = curQ === 4 ? 1 : curQ + 1, nextY = curQ === 4 ? curY + 1 : curY;
-          const goalMix = [[nextY, nextQ, true], [curY, curQ, false]].map(([y, q, isNext]) => {
-            const ms = qMonths(y, q);
-            if (!ms.every(ym => goalByMonth.organic[ym] > 0 && goalByMonth.ad[ym] > 0)) return null;
-            const org = ms.reduce((a, ym) => a + goalByMonth.organic[ym], 0), ad = ms.reduce((a, ym) => a + goalByMonth.ad[ym], 0);
-            return { y, q, isNext, org, ad };
-          }).find(Boolean);
-          if (goalMix) {
-            const adPct = goalMix.ad / (goalMix.org + goalMix.ad) * 100;
-            html += `<div style="border-top:1px solid var(--border);margin:18px 0 14px;"></div>
-              <div style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px;">${goalMix.isNext ? 'Proposed ' : ''}Q${goalMix.q} ${goalMix.y} sales mix <span style="font-weight:400;color:var(--muted);font-size:12.5px;">(Goals tab: organic ${fmt$(goalMix.org)} · ad ${fmt$(goalMix.ad)})</span></div>`
-              + barRow(`Q${goalMix.q} goal`, 100 - adPct, adPct, `Q${goalMix.q} ${goalMix.y} goals: organic ${fmt$(goalMix.org)} · ad ${fmt$(goalMix.ad)}`);
+          // Last-3-full-months average row (2026-12-28 per Jaclyn) -- replaces the
+          // "Proposed Q_ sales mix" goal row: actuals only, no proposed mix.
+          const last3 = shown.filter(r => !r.mtd).slice(-3);
+          if (last3.length === 3) {
+            const ad3 = last3.reduce((t, r) => t + Math.min(r.ad, r.total), 0), tot3 = last3.reduce((t, r) => t + r.total, 0);
+            const adPct3 = ad3 / tot3 * 100;
+            html += `<div style="border-top:1px solid var(--border);margin:12px 0 10px;"></div>`
+              + barRow('<b>3-mo avg</b>', 100 - adPct3, adPct3, `Last 3 full months: organic ${fmt$(tot3 - ad3)} · ad ${fmt$(ad3)} · total ${fmt$(tot3)}`);
           }
           if (shareBars) shareBars.innerHTML = html;
           const legEl = document.getElementById('legend-proj-ads');
@@ -16038,7 +16030,7 @@ window.initProjections = function () {
             `<span style="display:inline-flex;align-items:center;gap:6px;margin-left:14px;font-size:12.5px;font-weight:600;color:var(--navy);white-space:nowrap;"><span style="width:10px;height:10px;border-radius:50%;background:${c};display:inline-block;"></span>${l}</span>`).join('');
           if (noteEl) noteEl.textContent = 'ℹ Percentages = ad sales (Goals sheet PPC Sales, or the Advertising Cache for months not filled in there yet) ÷ Amazon order total (same as the table below); organic = the rest. Hover a bar for the dollar amounts.'
             + (skipped.length ? ` ${skipped.join(', ')} ${skipped.length === 1 ? 'is' : 'are'} left out because no ad sales figure is available.` : '')
-            + (goalMix ? ` Goal mix = that quarter's Organic Sales goals (column Q) vs Ad Sales goals (column X).` : '');
+            + ' The bottom row averages the last 3 full months (their ad sales ÷ their order totals combined).';
           return;
         }
 
