@@ -15992,7 +15992,7 @@ window.initProjections = function () {
         // (falls back to the current quarter).
         if (view === 'share') {
           const fmt$ = v => '$' + Math.round(v || 0).toLocaleString();
-          const ORG = '#001f60', AD = '#24e9a3';
+          const ORG = '#6B7BA2', AD = '#F4DFD0'; // slate + sand (green was too loud), 2026-12-28 per Jaclyn
           const curYm = ymOf(new Date());
           const curDt = new Date();
           const curTotal = monthTotal[curYm] || 0, curAd = curYm in adByMonth ? adByMonth[curYm] : null;
@@ -16006,7 +16006,7 @@ window.initProjections = function () {
             return `<div style="display:flex;align-items:center;gap:14px;margin-bottom:10px;" title="${tip}">
               <div style="flex:0 0 72px;font-size:13px;color:var(--navy);">${label}</div>
               <div style="flex:1;display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--border);">
-                ${seg(orgPct, ORG, '#fff', '')}${seg(adPct, AD, ORG, '')}
+                ${seg(orgPct, ORG, '#fff', '')}${seg(adPct, AD, '#001f60', '')}
               </div>
             </div>`;
           };
